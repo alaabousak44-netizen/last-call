@@ -1,0 +1,22 @@
+=== GitHub Actions CI/CD Workflow Runs ===
+Repository: https://github.com/alaabousak44-netizen/last-call
+Date: 2026-12-21T00:59:59+03:00
+
+Run #3 (ID: 50684520613) | LastCall CI | Branch: main | SHA: 0be32319ed9557e4aed34d2deeb516b939df247e | Status: completed | Conclusion: success | Created: 2026-12-20T21:49:26Z
+URL: https://github.com/alaabousak44-netizen/last-call/actions/runs/50684520613
+  - Job: Frontend (Next.js 16 + TypeScript) | Status: completed | Conclusion: success | Started: 2026-12-20T21:49:34Z | Completed: 2026-12-20T21:50:10Z
+  - Job: Backend (NestJS + Prisma + PostgreSQL 17 E2E) | Status: completed | Conclusion: success | Started: 2026-12-20T21:49:34Z | Completed: 2026-12-20T21:50:05Z
+  - Job: Docker Image Build (Backend & Frontend) | Status: completed | Conclusion: success | Started: 2026-12-20T21:50:16Z | Completed: 2026-12-20T21:51:45Z
+
+Run #2 (ID: 50680711621) | LastCall CI | Branch: main | SHA: 96bc6ab87b20734a4b932a55aad2fd9f0f61a0e2 | Status: completed | Conclusion: success | Created: 2026-12-20T21:13:33Z
+URL: https://github.com/alaabousak44-netizen/last-call/actions/runs/50680711621
+  - Job: Backend (NestJS + Prisma + PostgreSQL 17 E2E) | Status: completed | Conclusion: success | Started: 2026-12-20T21:13:38Z | Completed: 2026-12-20T21:14:06Z
+  - Job: Frontend (Next.js 16 + TypeScript) | Status: completed | Conclusion: success | Started: 2026-12-20T21:13:40Z | Completed: 2026-12-20T21:14:15Z
+  - Job: Docker Image Build (Backend & Frontend) | Status: completed | Conclusion: success | Started: 2026-12-20T21:14:21Z | Completed: 2026-12-20T21:15:55Z
+
+Run #1 (ID: 50670715527) | LastCall CI | Branch: main | SHA: 0170a68b122e42c2d4107432945ec28e247f4556 | Status: completed | Conclusion: success | Created: 2026-12-20T19:38:02Z
+URL: https://github.com/alaabousak44-netizen/last-call/actions/runs/50670715527
+  - Job: Frontend (Next.js 16 + TypeScript) | Status: completed | Conclusion: success | Started: 2026-12-20T19:38:09Z | Completed: 2026-12-20T19:38:39Z
+  - Job: Backend (NestJS + Prisma + PostgreSQL 17 E2E) | Status: completed | Conclusion: success | Started: 2026-12-20T19:38:20Z | Completed: 2026-12-20T19:38:57Z
+  - Job: Docker Image Build (Backend & Frontend) | Status: completed | Conclusion: success | Started: 2026-12-20T19:39:02Z | Completed: 2026-12-20T19:40:28Z
+

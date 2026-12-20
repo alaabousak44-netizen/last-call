@@ -1,0 +1,13 @@
+=== Backend Oxlint Type-Aware ===
+Date: 2026-12-21T00:59:08+03:00
+Command: npm run lint
+WorkingDir: C:\Users\alaab\Desktop\last-call11111111\ElaaProject-main\back
+
+
+> elaa-backend@0.0.1 lint
+> oxlint --type-aware src/ test/
+
+Found 0 warnings and 0 errors.
+Finished in 1.2s on 61 files with 111 rules using 8 threads.
+
+=== Exit Code: 0 ===

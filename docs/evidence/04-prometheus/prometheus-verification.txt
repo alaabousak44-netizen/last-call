@@ -1,0 +1,48 @@
+=== Prometheus Targets & PromQL Query Evidence ===
+Date: 2026-12-21T01:03:28+03:00
+
+--- Active Targets ---
+job=lastcall-backend | instance=backend:3001 | health=up | scrapeUrl=http://backend:3001/metrics | lastScrape=2026-12-20T22:03:22.371636797Z | lastScrapeDuration=0.006910783s | lastError=''
+job=prometheus | instance=localhost:9090 | health=up | scrapeUrl=http://localhost:9090/metrics | lastScrape=2026-12-20T22:03:17.600677771Z | lastScrapeDuration=0.005323524s | lastError=''
+
+--- Query: up ---
+status=success resultCount=2
+  {__name__=up, instance=localhost:9090, job=prometheus} => 1
+  {__name__=up, env=docker, instance=backend:3001, job=lastcall-backend, service=lastcall-backend} => 1
+
+--- Query: sum by (status_code) (http_requests_total{job="lastcall-backend"}) ---
+status=success resultCount=6
+  {status_code=200} => 332
+  {status_code=401} => 38
+  {status_code=404} => 28
+  {status_code=204} => 2
+  {status_code=201} => 2
+  {status_code=403} => 1
+
+--- Query: sum by (method, route) (http_requests_total{job="lastcall-backend"}) ---
+status=success resultCount=20
+  {method=GET, route=/health} => 202
+  {method=GET, route=/api/v1/offers} => 30
+  {method=GET, route=/api/v1/offers/stats} => 28
+  {method=GET, route=/api/v1/businesses/cities} => 27
+  {method=GET, route=/api/v1/auth/me} => 42
+  {method=GET, route=unmatched} => 27
+  {method=OPTIONS, route=preflight} => 2
+  {method=POST, route=/api/v1/auth/register} => 1
+  {method=GET, route=/api/v1/reservations/my} => 8
+  {method=GET, route=/api/v1/offers/:id} => 3
+  {method=POST, route=/api/v1/reservations} => 1
+  {method=POST, route=/api/v1/auth/logout} => 1
+
+--- Query: histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{job="lastcall-backend"}[5m]))) ---
+status=success resultCount=1
+  {} => 0.0267460330897045
+
+--- Query: process_resident_memory_bytes{job="lastcall-backend"} ---
+status=success resultCount=1
+  {__name__=process_resident_memory_bytes, env=docker, exported_service=lastcall-backend, instance=backend:3001, job=lastcall-backend, service=lastcall-backend} => 206307328
+
+--- Query: nodejs_heap_size_used_bytes{job="lastcall-backend"} ---
+status=success resultCount=1
+  {__name__=nodejs_heap_size_used_bytes, env=docker, exported_service=lastcall-backend, instance=backend:3001, job=lastcall-backend, service=lastcall-backend} => 36538400
+

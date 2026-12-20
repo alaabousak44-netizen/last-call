@@ -1,0 +1,9 @@
+=== Prisma Schema Validate ===
+Date: 2026-12-21T00:59:34+03:00
+Command: node scripts/prisma-env.mjs validate
+WorkingDir: C:\Users\alaab\Desktop\last-call11111111\ElaaProject-main\back
+
+Prisma schema loaded from prisma\schema.prisma
+The schema at prisma\schema.prisma is valid 🚀
+
+=== Exit Code: 0 ===

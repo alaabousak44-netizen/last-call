@@ -1,0 +1,35 @@
+=== Backend Unit Tests (Vitest) ===
+Date: 2026-12-21T00:59:11+03:00
+Command: npm test
+WorkingDir: C:\Users\alaab\Desktop\last-call11111111\ElaaProject-main\back
+
+
+> elaa-backend@0.0.1 test
+> vitest run
+
+
+ RUN  v4.1.12 C:/Users/alaab/Desktop/last-call11111111/ElaaProject-main/back
+
+ ✓ src/common/config/security.config.spec.ts (5 tests) 20ms
+ ✓ src/offers/offers.service.spec.ts (6 tests) 22ms
+ ✓ src/auth/password.service.spec.ts (3 tests) 593ms
+ ✓ src/metrics/metrics.service.spec.ts (5 tests) 44ms
+ ✓ src/common/validators/is-image-source.validator.spec.ts (3 tests) 9ms
+ ✓ src/common/guards/rate-limit.guard.spec.ts (3 tests) 32ms
+[Nest] 20248  - 21/12/2026 12:59:20 AM    WARN [DatabaseBootstrapService] Skipping demo partner bootstrap due to existing account with non-PARTNER role { email: 'bakery@demo.lastcall.com.tr', existingRole: 'CUSTOMER' }
+[Nest] 20248  - 21/12/2026 12:59:20 AM    WARN [DatabaseBootstrapService] Skipping demo partner bootstrap because existing PARTNER account owns a different or unverified business { email: 'kitchen@demo.lastcall.com.tr', expectedBusinessName: 'Karaköy Ev Yemekleri', expectedCity: 'Istanbul', existingBusinessName: 'Galata Real Kitchen', existingCity: 'Istanbul' }
+[Nest] 20248  - 21/12/2026 12:59:20 AM     LOG [DatabaseBootstrapService] Initial partner data verified/bootstrapped in PostgreSQL { partnersEnsured: 1, partnersSkippedRoleMismatch: 1, partnersSkippedBusinessMismatch: 1, offersInserted: 1 }
+[Nest] 20248  - 21/12/2026 12:59:20 AM    WARN [DatabaseBootstrapService] Skipping demo partner bootstrap because existing PARTNER account owns a different or unverified business { email: 'bakery@demo.lastcall.com.tr', expectedBusinessName: 'Altın Fırın', expectedCity: 'Istanbul', existingBusinessName: null, existingCity: null }
+[Nest] 20248  - 21/12/2026 12:59:20 AM     LOG [DatabaseBootstrapService] Initial partner data verified/bootstrapped in PostgreSQL { partnersEnsured: 0, partnersSkippedRoleMismatch: 0, partnersSkippedBusinessMismatch: 1, offersInserted: 0 }
+ ✓ src/prisma/database-bootstrap.service.spec.ts (5 tests) 219ms
+[Nest] 26620  - 21/12/2026 12:59:22 AM     LOG [ReservationsService] RESERVATION_PICKED_UP { reservationId: 'res-ok', partnerId: 'partner-1', businessId: 'biz-1', quantity: 2 }
+[Nest] 26620  - 21/12/2026 12:59:22 AM     LOG [ReservationsService] RESERVATION_PICKED_UP { reservationId: 'res-ok', partnerId: 'partner-1', businessId: 'biz-1', quantity: 2 }
+ ✓ src/reservations/reservations.service.spec.ts (14 tests) 22ms
+
+ Test Files  8 passed (8)
+      Tests  44 passed (44)
+   Start at  00:59:13
+   Duration  9.09s (transform 1.91s, setup 0ms, import 33.78s, tests 960ms, environment 2ms)
+
+
+=== Exit Code: 0 ===

@@ -1,0 +1,55 @@
+=== Frontend Unit Tests (Node Test Runner) ===
+Date: 2026-12-21T01:04:41+03:00
+Command: npm test
+WorkingDir: C:\Users\alaab\Desktop\last-call11111111\ElaaProject-main\front
+
+
+> elaa@0.1.0 test
+> node --test "lib/__tests__/*.test.mts"
+
+(node:25640) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/alaab/Desktop/last-call11111111/ElaaProject-main/front/lib/auth-redirect.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\alaab\Desktop\last-call11111111\ElaaProject-main\front\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ Login redirect sanitization (sanitizeRedirectPath)
+  ✔ accepts clean internal relative paths with query and hash (2.1791ms)
+  ✔ rejects protocol-relative URLs, external URLs, backslash bypasses, and auth loops (0.5486ms)
+✔ Login redirect sanitization (sanitizeRedirectPath) (5.1712ms)
+▶ Marketplace filter URL parsing & serialization
+  ✔ parses valid filters and sanitizes invalid values (2.6467ms)
+  ✔ serializes filters cleanly and omits default values (1.013ms)
+✔ Marketplace filter URL parsing & serialization (4.2434ms)
+▶ Offer image 3-state handling & validation
+  ✔ distinguishes create omission vs edit explicit null removal vs replacement (0.3503ms)
+  ✔ validates allowed URLs, data URIs, and rejects oversized or unsupported MIME URIs (2.6477ms)
+✔ Offer image 3-state handling & validation (3.3829ms)
+▶ Reservation status lifecycle & historical snapshot savings
+  ✔ marks PICKED_UP, CANCELLED, and EXPIRED as terminal statuses (0.786ms)
+  ✔ computes savings strictly from snapshot prices and excludes cancelled/expired orders (0.3394ms)
+✔ Reservation status lifecycle & historical snapshot savings (1.6595ms)
+▶ TRY / kuruş conversions & Europe/Istanbul timezone handling
+  ✔ formats and converts TRY <-> kuruş accurately without floating-point drift (3.4947ms)
+  ✔ round-trips Europe/Istanbul datetime-local inputs across midnight regardless of host timezone (18.3066ms)
+✔ TRY / kuruş conversions & Europe/Istanbul timezone handling (22.1238ms)
+▶ AuthContext error classification (shouldClearSessionOnError)
+  ✔ clears session only on explicit 401 Unauthorized and preserves user on 5xx / network errors (0.473ms)
+✔ AuthContext error classification (shouldClearSessionOnError) (0.6631ms)
+▶ Pagination helpers (records beyond page 1, clamping, filter resets & dedupe)
+  ✔ preserves valid pages beyond page 1 and clamps out-of-range pages when records shrink (0.3331ms)
+  ✔ resets page to 1 when filter changes and keeps current page when filter is unchanged (0.2395ms)
+  ✔ prevents duplicate records across page updates while preserving order and formats summary (0.3017ms)
+✔ Pagination helpers (records beyond page 1, clamping, filter resets & dedupe) (1.0696ms)
+▶ Auth form validation & password strength meter
+  ✔ scores password strength accurately while matching the 8-char backend minimum (0.6599ms)
+  ✔ validates login fields, optional registration phone, password match, and business fields (0.6521ms)
+✔ Auth form validation & password strength meter (1.4812ms)
+ℹ tests 16
+ℹ suites 8
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 429.1606
+
+=== Exit Code: 0 ===

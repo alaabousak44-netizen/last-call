@@ -1,0 +1,173 @@
+=== Docker Compose Recent Logs (tail 40 per service) ===
+Date: 2026-12-21T00:59:59+03:00
+
+lastcall-prometheus  | time=2026-12-20T21:12:05.912Z level=INFO source=main.go:1486 msg="Completed loading of configuration file" db_storage=184.521µs remote_storage=37.537µs web_handler=1.179µs query_engine=29.521µs scrape=667.137µs scrape_sd=324.114µs notify=2.038µs notify_sd=1.647µs rules=39.193µs tracing=144.29µs filename=/etc/prometheus/prometheus.yml totalDuration=6.041118ms
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803767507,"message":"Request completed","context":"HTTP","params":{"requestId":"5c5ea0a2-a133-4303-aa8a-f9fcc20a5914","method":"GET","path":"/health","statusCode":200,"durationMs":1,"userId":null,"role":null}}
+lastcall-frontend    | ▲ Next.js 16.5.3
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803777555,"message":"Request completed","context":"HTTP","params":{"requestId":"c123b9d8-1e0c-45dd-91c2-0b656f9abd9a","method":"GET","path":"/health","statusCode":200,"durationMs":1,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803782404,"message":"Request completed","context":"HTTP","params":{"requestId":"6b3dcd8c-8e3b-4cdf-85ca-43ab81ddf51d","method":"GET","path":"/metrics","statusCode":200,"durationMs":3,"userId":null,"role":null}}
+lastcall-frontend    | - Local:         http://localhost:3000
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803787603,"message":"Request completed","context":"HTTP","params":{"requestId":"f593b68c-221c-4804-98ce-3935188e686e","method":"GET","path":"/health","statusCode":200,"durationMs":1,"userId":null,"role":null}}
+lastcall-frontend    | - Network:       http://0.0.0.0:3000
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803797404,"message":"Request completed","context":"HTTP","params":{"requestId":"7a589570-6033-4302-a48e-674ec3ab07a0","method":"GET","path":"/metrics","statusCode":200,"durationMs":2,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803797660,"message":"Request completed","context":"HTTP","params":{"requestId":"437039d8-089f-4793-bbf1-103f08c57d7f","method":"GET","path":"/health","statusCode":200,"durationMs":2,"userId":null,"role":null}}
+lastcall-frontend    | ✓ Ready in 0ms
+lastcall-frontend    | ✓ Running next.config took 7ms
+lastcall-frontend    | ▲ Next.js 16.5.3
+lastcall-frontend    | - Local:         http://localhost:3000
+lastcall-postgres    | 2026-12-20 20:26:48.239 UTC [1] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+lastcall-postgres    | 2026-12-20 20:26:48.240 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+lastcall-grafana     | logger=ngalert.state.manager t=2026-12-20T21:34:17.712260012Z level=info msg="Warming state cache for startup"
+lastcall-postgres    | 2026-12-20 20:26:48.240 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+lastcall-postgres    | 2026-12-20 20:26:48.248 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+lastcall-prometheus  | time=2026-12-20T21:12:05.912Z level=INFO source=main.go:1213 msg="Server is ready to receive web requests."
+lastcall-prometheus  | time=2026-12-20T21:12:05.912Z level=INFO source=manager.go:175 msg="Starting rule manager..." component="rule manager"
+lastcall-prometheus  | time=2026-12-20T21:33:56.100Z level=WARN source=main.go:1015 msg="Received an OS signal, exiting gracefully..." signal=terminated
+lastcall-prometheus  | time=2026-12-20T21:33:56.101Z level=INFO source=main.go:1040 msg="Stopping scrape discovery manager..."
+lastcall-prometheus  | time=2026-12-20T21:33:56.101Z level=INFO source=main.go:1054 msg="Stopping notify discovery manager..."
+lastcall-prometheus  | time=2026-12-20T21:33:56.101Z level=INFO source=main.go:1036 msg="Scrape discovery manager stopped"
+lastcall-prometheus  | time=2026-12-20T21:33:56.101Z level=INFO source=manager.go:189 msg="Stopping rule manager..." component="rule manager"
+lastcall-prometheus  | time=2026-12-20T21:33:56.101Z level=INFO source=manager.go:205 msg="Rule manager stopped" component="rule manager"
+lastcall-prometheus  | time=2026-12-20T21:33:56.101Z level=INFO source=main.go:1050 msg="Notify discovery manager stopped"
+lastcall-prometheus  | time=2026-12-20T21:33:56.101Z level=INFO source=main.go:1091 msg="Stopping scrape manager..."
+lastcall-prometheus  | time=2026-12-20T21:33:56.103Z level=INFO source=main.go:1083 msg="Scrape manager stopped"
+lastcall-prometheus  | time=2026-12-20T21:33:56.117Z level=INFO source=notifier.go:702 msg="Stopping notification manager..." component=notifier
+lastcall-prometheus  | time=2026-12-20T21:33:56.117Z level=INFO source=notifier.go:409 msg="Draining any remaining notifications..." component=notifier
+lastcall-prometheus  | time=2026-12-20T21:33:56.117Z level=INFO source=notifier.go:415 msg="Remaining notifications drained" component=notifier
+lastcall-prometheus  | time=2026-12-20T21:33:56.117Z level=INFO source=notifier.go:345 msg="Notification manager stopped" component=notifier
+lastcall-prometheus  | time=2026-12-20T21:33:56.117Z level=INFO source=main.go:1361 msg="Notifier manager stopped"
+lastcall-prometheus  | time=2026-12-20T21:33:56.118Z level=INFO source=main.go:1375 msg="See you next time!"
+lastcall-prometheus  | time=2026-12-20T21:34:11.022Z level=INFO source=main.go:687 msg="Starting Prometheus Server" mode=server version="(version=3.2.1, branch=HEAD, revision=804c49d58f3f3784c77c9c8ec17c9062092cae27)"
+lastcall-prometheus  | time=2026-12-20T21:34:11.022Z level=INFO source=main.go:692 msg="operational information" build_context="(go=go1.23.6, platform=linux/amd64, user=root@42fd9529152a, date=20250226-09:19:49, tags=netgo,builtinassets,stringlabels)" host_details="(Linux 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 5d9b048e5755 localdomain)" fd_limits="(soft=1048576, hard=1048576)" vm_limits="(soft=unlimited, hard=unlimited)"
+lastcall-prometheus  | time=2026-12-20T21:34:11.026Z level=INFO source=main.go:768 msg="Leaving GOMAXPROCS=8: CPU quota undefined" component=automaxprocs
+lastcall-prometheus  | time=2026-12-20T21:34:11.033Z level=INFO source=web.go:654 msg="Start listening for connections" component=web address=0.0.0.0:9090
+lastcall-prometheus  | time=2026-12-20T21:34:11.035Z level=INFO source=main.go:1228 msg="Starting TSDB ..."
+lastcall-prometheus  | time=2026-12-20T21:34:11.039Z level=INFO source=tls_config.go:347 msg="Listening on" component=web address=[::]:9090
+lastcall-prometheus  | time=2026-12-20T21:34:11.040Z level=INFO source=tls_config.go:350 msg="TLS is disabled." component=web http2=false address=[::]:9090
+lastcall-grafana     | logger=ngalert.multiorg.alertmanager t=2026-12-20T21:34:17.714638625Z level=info msg="Starting MultiOrg Alertmanager"
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803807710,"message":"Request completed","context":"HTTP","params":{"requestId":"cf6a61a8-90b3-4093-88ad-6b6b9a0d6b77","method":"GET","path":"/health","statusCode":200,"durationMs":3,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803812403,"message":"Request completed","context":"HTTP","params":{"requestId":"40298c41-d047-499c-9782-d703647d9a14","method":"GET","path":"/metrics","statusCode":200,"durationMs":3,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803817770,"message":"Request completed","context":"HTTP","params":{"requestId":"9f590e0d-0517-4376-82a1-d42b55790534","method":"GET","path":"/health","statusCode":200,"durationMs":2,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803827403,"message":"Request completed","context":"HTTP","params":{"requestId":"77d4f7bf-cb80-45df-84ab-a59c06ba5101","method":"GET","path":"/metrics","statusCode":200,"durationMs":2,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803827821,"message":"Request completed","context":"HTTP","params":{"requestId":"3bff6708-c90c-4152-bcc2-5b3a439b0c81","method":"GET","path":"/health","statusCode":200,"durationMs":1,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803837893,"message":"Request completed","context":"HTTP","params":{"requestId":"769e6a31-0468-4eb6-8abd-a188de8e1348","method":"GET","path":"/health","statusCode":200,"durationMs":2,"userId":null,"role":null}}
+lastcall-frontend    | - Network:       http://0.0.0.0:3000
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803842401,"message":"Request completed","context":"HTTP","params":{"requestId":"d372c61e-ecf1-48cd-bfa3-506ec57959cc","method":"GET","path":"/metrics","statusCode":200,"durationMs":2,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803847945,"message":"Request completed","context":"HTTP","params":{"requestId":"f0624925-2f23-4543-8cbc-7f243a9790f1","method":"GET","path":"/health","statusCode":200,"durationMs":1,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803857401,"message":"Request completed","context":"HTTP","params":{"requestId":"0bf99ddf-1d89-4fd0-9049-d8f203647ff7","method":"GET","path":"/metrics","statusCode":200,"durationMs":2,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803857998,"message":"Request completed","context":"HTTP","params":{"requestId":"3462152b-0db2-43dd-983e-47ae207e4e49","method":"GET","path":"/health","statusCode":200,"durationMs":1,"userId":null,"role":null}}
+lastcall-prometheus  | time=2026-12-20T21:34:11.049Z level=INFO source=head.go:628 msg="Replaying on-disk memory mappable chunks if any" component=tsdb
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803868050,"message":"Request completed","context":"HTTP","params":{"requestId":"0cc2971c-011e-4a41-8ffe-080c0758ef21","method":"GET","path":"/health","statusCode":200,"durationMs":1,"userId":null,"role":null}}
+lastcall-prometheus  | time=2026-12-20T21:34:11.050Z level=INFO source=head.go:715 msg="On-disk memory mappable chunks replay completed" component=tsdb duration=666.696µs
+lastcall-grafana     | logger=grafanaStorageLogger t=2026-12-20T21:34:17.715597775Z level=info msg="Storage starting"
+lastcall-grafana     | logger=http.server t=2026-12-20T21:34:17.716638796Z level=info msg="HTTP Server Listen" address=[::]:3000 protocol=http subUrl= socket=
+lastcall-grafana     | logger=ngalert.state.manager t=2026-12-20T21:34:17.780622663Z level=info msg="State cache has been initialized" states=0 duration=68.355591ms
+lastcall-grafana     | logger=ngalert.scheduler t=2026-12-20T21:34:17.780692354Z level=info msg="Starting scheduler" tickInterval=10s maxAttempts=3
+lastcall-grafana     | logger=ticker t=2026-12-20T21:34:17.780772127Z level=info msg=starting first_tick=2026-12-20T21:34:20Z
+lastcall-prometheus  | time=2026-12-20T21:34:11.050Z level=INFO source=head.go:723 msg="Replaying WAL, this may take a while" component=tsdb
+lastcall-grafana     | logger=provisioning.plugins t=2026-12-20T21:34:17.823257009Z level=error msg="Failed to read plugin provisioning files from directory" path=/etc/grafana/provisioning/plugins error="open /etc/grafana/provisioning/plugins: no such file or directory"
+lastcall-prometheus  | time=2026-12-20T21:34:11.077Z level=INFO source=head.go:795 msg="WAL segment loaded" component=tsdb segment=0 maxSegment=3
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803872400,"message":"Request completed","context":"HTTP","params":{"requestId":"4f753638-0e6a-4fb6-b4ab-bdf8b0e455bb","method":"GET","path":"/metrics","statusCode":200,"durationMs":3,"userId":null,"role":null}}
+lastcall-prometheus  | time=2026-12-20T21:34:11.092Z level=INFO source=head.go:795 msg="WAL segment loaded" component=tsdb segment=1 maxSegment=3
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803878099,"message":"Request completed","context":"HTTP","params":{"requestId":"b879f6ec-cd83-4fa6-aeaa-e941b520e785","method":"GET","path":"/health","statusCode":200,"durationMs":2,"userId":null,"role":null}}
+lastcall-prometheus  | time=2026-12-20T21:34:11.130Z level=INFO source=head.go:795 msg="WAL segment loaded" component=tsdb segment=2 maxSegment=3
+lastcall-postgres    | 2026-12-20 20:26:48.261 UTC [58] LOG:  database system was shut down at 2026-12-20 20:26:48 UTC
+lastcall-prometheus  | time=2026-12-20T21:34:11.131Z level=INFO source=head.go:795 msg="WAL segment loaded" component=tsdb segment=3 maxSegment=3
+lastcall-postgres    | 2026-12-20 20:26:48.274 UTC [1] LOG:  database system is ready to accept connections
+lastcall-prometheus  | time=2026-12-20T21:34:11.132Z level=INFO source=head.go:832 msg="WAL replay completed" component=tsdb checkpoint_replay_duration=119.535µs wal_replay_duration=81.416559ms wbl_replay_duration=235ns chunk_snapshot_load_duration=0s mmap_chunk_replay_duration=666.696µs total_replay_duration=82.515585ms
+lastcall-postgres    | 2026-12-20 20:31:48.323 UTC [56] LOG:  checkpoint starting: time
+lastcall-prometheus  | time=2026-12-20T21:34:11.135Z level=INFO source=main.go:1249 msg="filesystem information" fs_type=EXT4_SUPER_MAGIC
+lastcall-postgres    | 2026-12-20 20:32:03.677 UTC [56] LOG:  checkpoint complete: wrote 155 buffers (0.9%); 0 WAL file(s) added, 0 removed, 0 recycled; write=15.280 s, sync=0.052 s, total=15.355 s; sync files=86, longest=0.004 s, average=0.001 s; distance=667 kB, estimate=667 kB; lsn=0/19E9BE0, redo lsn=0/19E9B50
+lastcall-prometheus  | time=2026-12-20T21:34:11.135Z level=INFO source=main.go:1252 msg="TSDB started"
+lastcall-postgres    | 2026-12-20 21:19:51.045 UTC [4601] LOG:  could not send data to client: Broken pipe
+lastcall-postgres    | 2026-12-20 21:19:51.047 UTC [4601] FATAL:  connection to client lost
+lastcall-postgres    | 2026-12-20 21:26:49.199 UTC [56] LOG:  checkpoint starting: time
+lastcall-postgres    | 2026-12-20 21:26:50.850 UTC [56] LOG:  checkpoint complete: wrote 17 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.625 s, sync=0.012 s, total=1.654 s; sync files=13, longest=0.005 s, average=0.001 s; distance=8 kB, estimate=601 kB; lsn=0/19EBBE0, redo lsn=0/19EBB88
+lastcall-postgres    | 2026-12-20 21:31:49.866 UTC [56] LOG:  checkpoint starting: time
+lastcall-postgres    | 2026-12-20 21:31:50.402 UTC [56] LOG:  checkpoint complete: wrote 6 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.514 s, sync=0.006 s, total=0.537 s; sync files=6, longest=0.003 s, average=0.001 s; distance=1 kB, estimate=541 kB; lsn=0/19EC270, redo lsn=0/19EC218
+lastcall-postgres    | 2026-12-20 21:33:57.257 UTC [1] LOG:  received fast shutdown request
+lastcall-postgres    | 2026-12-20 21:33:57.262 UTC [1] LOG:  aborting any active transactions
+lastcall-postgres    | 2026-12-20 21:33:57.270 UTC [1] LOG:  background worker "logical replication launcher" (PID 61) exited with exit code 1
+lastcall-postgres    | 2026-12-20 21:33:57.271 UTC [56] LOG:  shutting down
+lastcall-postgres    | 2026-12-20 21:33:57.274 UTC [56] LOG:  checkpoint starting: shutdown immediate
+lastcall-postgres    | 2026-12-20 21:33:57.286 UTC [56] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.016 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=487 kB; lsn=0/19EC320, redo lsn=0/19EC320
+lastcall-postgres    | 2026-12-20 21:33:57.300 UTC [1] LOG:  database system is shut down
+lastcall-postgres    | 
+lastcall-postgres    | PostgreSQL Database directory appears to contain a database; Skipping initialization
+lastcall-postgres    | 
+lastcall-postgres    | 2026-12-20 21:33:59.721 UTC [1] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+lastcall-postgres    | 2026-12-20 21:33:59.721 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+lastcall-postgres    | 2026-12-20 21:33:59.721 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+lastcall-postgres    | 2026-12-20 21:33:59.728 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+lastcall-postgres    | 2026-12-20 21:33:59.736 UTC [29] LOG:  database system was shut down at 2026-12-20 21:33:57 UTC
+lastcall-postgres    | 2026-12-20 21:33:59.753 UTC [1] LOG:  database system is ready to accept connections
+lastcall-postgres    | 2026-12-20 21:38:59.817 UTC [27] LOG:  checkpoint starting: time
+lastcall-grafana     | logger=provisioning.alerting t=2026-12-20T21:34:17.823810224Z level=error msg="can't read alerting provisioning files from directory" path=/etc/grafana/provisioning/alerting error="open /etc/grafana/provisioning/alerting: no such file or directory"
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803887398,"message":"Request completed","context":"HTTP","params":{"requestId":"40f87ebe-91ae-4388-b122-1f93f1795b87","method":"GET","path":"/metrics","statusCode":200,"durationMs":2,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803888151,"message":"Request completed","context":"HTTP","params":{"requestId":"f3dd46dc-4e1c-4cfa-a676-3da5668ee6ae","method":"GET","path":"/health","statusCode":200,"durationMs":1,"userId":null,"role":null}}
+lastcall-grafana     | logger=provisioning.alerting t=2026-12-20T21:34:17.823854436Z level=info msg="starting to provision alerting"
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803898202,"message":"Request completed","context":"HTTP","params":{"requestId":"496f015d-ccd5-442e-8c00-843ca8187415","method":"GET","path":"/health","statusCode":200,"durationMs":2,"userId":null,"role":null}}
+lastcall-grafana     | logger=provisioning.alerting t=2026-12-20T21:34:17.823933483Z level=info msg="finished to provision alerting"
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803902398,"message":"Request completed","context":"HTTP","params":{"requestId":"35a0a5df-af68-4d06-83d5-e41cc3fd5422","method":"GET","path":"/metrics","statusCode":200,"durationMs":2,"userId":null,"role":null}}
+lastcall-grafana     | logger=provisioning.dashboard t=2026-12-20T21:34:17.831543456Z level=info msg="starting to provision dashboards"
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803908263,"message":"Request completed","context":"HTTP","params":{"requestId":"7d70d12f-c1b0-4d93-8458-eae9d1844984","method":"GET","path":"/health","statusCode":200,"durationMs":1,"userId":null,"role":null}}
+lastcall-grafana     | logger=provisioning.dashboard t=2026-12-20T21:34:17.895663065Z level=info msg="finished to provision dashboards"
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803909805,"message":"Request completed","context":"HTTP","params":{"requestId":"9cad3460-b1f0-40cb-96d0-695021627b2e","method":"GET","path":"/api/v1/offers/stats","statusCode":200,"durationMs":57,"userId":null,"role":null}}
+lastcall-grafana     | logger=plugins.update.checker t=2026-12-20T21:34:18.085197194Z level=info msg="Update check succeeded" duration=368.36598ms
+lastcall-postgres    | 2026-12-20 21:39:00.263 UTC [27] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.418 s, sync=0.007 s, total=0.447 s; sync files=3, longest=0.005 s, average=0.003 s; distance=0 kB, estimate=0 kB; lsn=0/19EC428, redo lsn=0/19EC3D0
+lastcall-grafana     | logger=grafana.update.checker t=2026-12-20T21:34:18.094690782Z level=info msg="Update check succeeded" duration=379.964436ms
+lastcall-postgres    | 2026-12-20 21:58:29.667 UTC [2163] ERROR:  relation "business" does not exist at character 72
+lastcall-postgres    | 2026-12-20 21:58:29.667 UTC [2163] STATEMENT:  SELECT count(*) AS users FROM User; SELECT count(*) AS businesses FROM Business; SELECT count(*) AS offers FROM Offer; SELECT count(*) AS reservations FROM Reservation;
+lastcall-postgres    | 2026-12-20 21:58:30.133 UTC [2172] ERROR:  column "email" does not exist at character 8
+lastcall-postgres    | 2026-12-20 21:58:30.133 UTC [2172] STATEMENT:  SELECT email, role FROM User LIMIT 10;
+lastcall-postgres    | 2026-12-20 21:58:43.081 UTC [2195] ERROR:  column "email" does not exist at character 8
+lastcall-postgres    | 2026-12-20 21:58:43.081 UTC [2195] STATEMENT:  SELECT email, role FROM User ORDER BY createdAt;
+lastcall-postgres    | 2026-12-20 21:58:43.081 UTC [2195] ERROR:  relation "offer" does not exist at character 65
+lastcall-postgres    | 2026-12-20 21:58:43.081 UTC [2195] STATEMENT:  SELECT id, title, status, availableQuantity, totalQuantity FROM Offer LIMIT 12;
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803909848,"message":"Request completed","context":"HTTP","params":{"requestId":"3366a63a-8fec-457c-a016-45666274b2b5","method":"GET","path":"/health","statusCode":200,"durationMs":1,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803917397,"message":"Request completed","context":"HTTP","params":{"requestId":"80824a07-5d13-4c03-bdfb-deb12e9462a2","method":"GET","path":"/metrics","statusCode":200,"durationMs":2,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803918341,"message":"Request completed","context":"HTTP","params":{"requestId":"af13f303-cf50-49e5-b49c-d5827cf73c39","method":"GET","path":"/health","statusCode":200,"durationMs":2,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803928395,"message":"Request completed","context":"HTTP","params":{"requestId":"aa93f442-e21a-4599-8a96-2e8d6b568017","method":"GET","path":"/health","statusCode":200,"durationMs":1,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803932395,"message":"Request completed","context":"HTTP","params":{"requestId":"36a62242-5a21-4323-9426-db565c27451a","method":"GET","path":"/metrics","statusCode":200,"durationMs":2,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803938443,"message":"Request completed","context":"HTTP","params":{"requestId":"52e36e18-9da9-4c29-84ef-a06ce777ea28","method":"GET","path":"/health","statusCode":200,"durationMs":1,"userId":null,"role":null}}
+lastcall-prometheus  | time=2026-12-20T21:34:11.135Z level=INFO source=main.go:1437 msg="Loading configuration file" filename=/etc/prometheus/prometheus.yml
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803947396,"message":"Request completed","context":"HTTP","params":{"requestId":"0b4d16e1-7819-4f38-9031-571f835ff229","method":"GET","path":"/metrics","statusCode":200,"durationMs":3,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803948514,"message":"Request completed","context":"HTTP","params":{"requestId":"fe8748ba-0b71-4c0f-9d72-d47c0fb5279c","method":"GET","path":"/health","statusCode":200,"durationMs":1,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803958828,"message":"Request completed","context":"HTTP","params":{"requestId":"e6111f1c-dc92-4935-b6a6-80e14e8eba33","method":"GET","path":"/health","statusCode":200,"durationMs":7,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803962392,"message":"Request completed","context":"HTTP","params":{"requestId":"b597da6f-f44f-48bc-8638-ae399ae67ff9","method":"GET","path":"/metrics","statusCode":200,"durationMs":2,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803968927,"message":"Request completed","context":"HTTP","params":{"requestId":"31471c24-163e-4ce4-8f01-ce62ddb56663","method":"GET","path":"/health","statusCode":200,"durationMs":2,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803977396,"message":"Request completed","context":"HTTP","params":{"requestId":"4785633b-cd15-4663-9c33-8bfb077bfa59","method":"GET","path":"/metrics","statusCode":200,"durationMs":5,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803979006,"message":"Request completed","context":"HTTP","params":{"requestId":"d3c53168-efcc-499d-9c61-fe6bd20cc7bc","method":"GET","path":"/health","statusCode":200,"durationMs":3,"userId":null,"role":null}}
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803989109,"message":"Request completed","context":"HTTP","params":{"requestId":"85e314ff-a922-4de7-adb1-9a53a76e05d6","method":"GET","path":"/health","statusCode":200,"durationMs":2,"userId":null,"role":null}}
+lastcall-prometheus  | time=2026-12-20T21:34:11.144Z level=INFO source=main.go:1476 msg="updated GOGC" old=100 new=75
+lastcall-prometheus  | time=2026-12-20T21:34:11.144Z level=INFO source=main.go:1486 msg="Completed loading of configuration file" db_storage=2.486µs remote_storage=31.271µs web_handler=1.002µs query_engine=25.072µs scrape=1.870606ms scrape_sd=258.555µs notify=2.256µs notify_sd=799ns rules=39.754µs tracing=118.4µs filename=/etc/prometheus/prometheus.yml totalDuration=9.219846ms
+lastcall-prometheus  | time=2026-12-20T21:34:11.144Z level=INFO source=main.go:1213 msg="Server is ready to receive web requests."
+lastcall-prometheus  | time=2026-12-20T21:34:11.144Z level=INFO source=manager.go:175 msg="Starting rule manager..." component="rule manager"
+lastcall-backend     | {"level":"log","pid":1,"timestamp":1797803992392,"message":"Request completed","context":"HTTP","params":{"requestId":"f3c3a848-4e19-4f67-a0f1-01bafa1853b9","method":"GET","path":"/metrics","statusCode":200,"durationMs":3,"userId":null,"role":null}}
+lastcall-grafana     | logger=grafana-apiserver t=2026-12-20T21:34:18.236681524Z level=info msg="Adding GroupVersion dashboard.grafana.app v0alpha1 to ResourceManager"
+lastcall-grafana     | logger=grafana-apiserver t=2026-12-20T21:34:18.237821165Z level=info msg="Adding GroupVersion dashboard.grafana.app v1alpha1 to ResourceManager"
+lastcall-grafana     | logger=grafana-apiserver t=2026-12-20T21:34:18.238863445Z level=info msg="Adding GroupVersion dashboard.grafana.app v2alpha1 to ResourceManager"
+lastcall-grafana     | logger=grafana-apiserver t=2026-12-20T21:34:18.240183003Z level=info msg="Adding GroupVersion featuretoggle.grafana.app v0alpha1 to ResourceManager"
+lastcall-grafana     | logger=grafana-apiserver t=2026-12-20T21:34:18.242807714Z level=info msg="Adding GroupVersion iam.grafana.app v0alpha1 to ResourceManager"
+lastcall-grafana     | logger=grafana-apiserver t=2026-12-20T21:34:18.245267097Z level=info msg="Adding GroupVersion notifications.alerting.grafana.app v0alpha1 to ResourceManager"
+lastcall-grafana     | logger=grafana-apiserver t=2026-12-20T21:34:18.246666479Z level=info msg="Adding GroupVersion userstorage.grafana.app v0alpha1 to ResourceManager"
+lastcall-grafana     | logger=grafana-apiserver t=2026-12-20T21:34:18.247729642Z level=info msg="Adding GroupVersion playlist.grafana.app v0alpha1 to ResourceManager"
+lastcall-grafana     | logger=app-registry t=2026-12-20T21:34:18.369815206Z level=info msg="app registry initialized"
+lastcall-grafana     | logger=context userId=1 orgId=1 uname=lily t=2026-12-20T21:34:21.123630105Z level=info msg="Request Completed" method=GET path=/api/live/ws status=-1 remote_addr=172.18.0.1 time_ms=15 duration=15.50346ms size=0 referer= handler=/api/live/ws status_source=server
+lastcall-grafana     | logger=context userId=1 orgId=1 uname=lily t=2026-12-20T21:34:33.440928442Z level=info msg="Request Completed" method=GET path=/api/live/ws status=-1 remote_addr=172.18.0.1 time_ms=4 duration=4.652786ms size=0 referer= handler=/api/live/ws status_source=server
+lastcall-grafana     | logger=context userId=1 orgId=1 uname=lily t=2026-12-20T21:34:33.826920954Z level=info msg="Request Completed" method=GET path=/react/jsx-runtime status=404 remote_addr=172.18.0.1 time_ms=40 duration=40.297784ms size=62367 referer="http://localhost:3002/?from=now-6h&orgId=1&timezone=browser&to=now" handler=notfound status_source=server
+lastcall-grafana     | logger=http.server t=2026-12-20T21:34:51.395102943Z level=info msg="Successful Logout" id=user:1
+lastcall-frontend    | ✓ Ready in 0ms
+lastcall-grafana     | logger=context userId=1 orgId=1 uname=lily t=2026-12-20T21:34:51.395184319Z level=info msg="Request Completed" method=GET path=/logout status=302 remote_addr=172.18.0.1 time_ms=10 duration=10.640249ms size=29 referer=http://localhost:3002/ handler=/logout status_source=server
+lastcall-grafana     | logger=context userId=1 orgId=1 uname=lily t=2026-12-20T21:34:58.201152606Z level=info msg="Request Completed" method=GET path=/api/live/ws status=-1 remote_addr=172.18.0.1 time_ms=4 duration=4.069752ms size=0 referer= handler=/api/live/ws status_source=server
+lastcall-grafana     | logger=context userId=1 orgId=1 uname=lily t=2026-12-20T21:34:58.471187252Z level=info msg="Request Completed" method=GET path=/react/jsx-runtime status=404 remote_addr=172.18.0.1 time_ms=18 duration=18.550967ms size=62367 referer=http://localhost:3002/ handler=notfound status_source=server
+lastcall-frontend    | ✓ Running next.config took 2ms
+lastcall-grafana     | logger=infra.usagestats t=2026-12-20T21:35:37.716568606Z level=info msg="Usage stats are ready to report"
+lastcall-grafana     | logger=context userId=0 orgId=0 uname= t=2026-12-20T21:36:51.10964844Z level=info msg="Request Completed" method=GET path=/d/lastcall-backend-overview/lastcall-backend-monitoring status=302 remote_addr=172.18.0.1 time_ms=1 duration=1.927351ms size=103 referer= handler=/d/:uid/:slug status_source=server
+lastcall-grafana     | logger=context userId=1 orgId=1 uname=lily t=2026-12-20T21:37:02.225061074Z level=info msg="Request Completed" method=GET path=/api/live/ws status=-1 remote_addr=172.18.0.1 time_ms=3 duration=3.109027ms size=0 referer= handler=/api/live/ws status_source=server
+lastcall-grafana     | logger=context userId=1 orgId=1 uname=lily t=2026-12-20T21:37:02.474475455Z level=info msg="Request Completed" method=GET path=/react/jsx-runtime status=404 remote_addr=172.18.0.1 time_ms=25 duration=25.921955ms size=62367 referer=http://localhost:3002/d/lastcall-backend-overview/lastcall-backend-monitoring handler=notfound status_source=server
+lastcall-grafana     | logger=live t=2026-12-20T21:37:02.567832057Z level=info msg="Initialized channel handler" channel=grafana/dashboard/uid/lastcall-backend-overview address=grafana/dashboard/uid/lastcall-backend-overview
+lastcall-grafana     | logger=cleanup t=2026-12-20T21:44:17.742707646Z level=info msg="Completed cleanup jobs" duration=72.163374ms
+lastcall-grafana     | logger=plugins.update.checker t=2026-12-20T21:44:18.290963628Z level=info msg="Update check succeeded" duration=247.391713ms
+lastcall-grafana     | logger=cleanup t=2026-12-20T21:54:17.821655851Z level=info msg="Completed cleanup jobs" duration=188.635487ms
+lastcall-grafana     | logger=plugins.update.checker t=2026-12-20T21:54:18.259515594Z level=info msg="Update check succeeded" duration=254.156225ms

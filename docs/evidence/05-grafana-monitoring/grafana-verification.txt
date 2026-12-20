@@ -1,0 +1,35 @@
+=== Grafana Provisioning & Dashboard Query Evidence ===
+Date: 2026-12-21T01:03:31+03:00
+
+Health: database=ok version=11.6.0
+Datasource: uid=prometheus name=Prometheus type=prometheus url=http://prometheus:9090 isDefault=True
+Dashboard: title='LastCall Backend Monitoring' uid=lastcall-backend-overview folder='LastCall' refresh=15s panels=21
+
+--- Panel PromQL Verification ---
+[PASS] Q1 | Backend Target Health | status=200 frames=1 samples=1
+[PASS] Q2 | Prometheus Target Health | status=200 frames=1 samples=1
+[PASS] Q3 | Backend Process Uptime | status=200 frames=1 samples=61
+[PASS] Q4 | Total HTTP Request Rate | status=200 frames=1 samples=61
+[PASS] Q5 | HTTP Error Ratio (4xx + 5xx) | status=200 frames=1 samples=61
+[PASS] Q6 | Requests In Progress | status=200 frames=1 samples=61
+[PASS] Q7 | Total HTTP Request Rate Over Time | status=200 frames=1 samples=61
+[PASS] Q8 | HTTP Requests by Status Code | status=200 frames=6 samples=61
+[PASS] Q9 | HTTP Error Rate (4xx & 5xx) | status=200 frames=1 samples=61
+[PASS] Q10 | HTTP Error Rate (4xx & 5xx) | status=200 frames=1 samples=61
+[PASS] Q11 | HTTP Request Duration (p50, p95, p99) | status=200 frames=1 samples=61
+[PASS] Q12 | HTTP Request Duration (p50, p95, p99) | status=200 frames=1 samples=61
+[PASS] Q13 | HTTP Request Duration (p50, p95, p99) | status=200 frames=1 samples=61
+[PASS] Q14 | Requests Currently In Progress by Method | status=200 frames=4 samples=61
+[PASS] Q15 | Top 10 Routes by Request Rate | status=200 frames=16 samples=59
+[PASS] Q16 | Backend CPU Usage | status=200 frames=1 samples=61
+[PASS] Q17 | Backend CPU Usage | status=200 frames=1 samples=61
+[PASS] Q18 | Backend CPU Usage | status=200 frames=1 samples=61
+[PASS] Q19 | Backend Memory Usage | status=200 frames=1 samples=61
+[PASS] Q20 | Node.js Heap Usage | status=200 frames=1 samples=61
+[PASS] Q21 | Node.js Heap Usage | status=200 frames=1 samples=61
+[PASS] Q22 | Node.js Heap Usage | status=200 frames=1 samples=61
+[PASS] Q23 | Node.js Event Loop Lag | status=200 frames=1 samples=61
+[PASS] Q24 | Node.js Event Loop Lag | status=200 frames=1 samples=61
+[PASS] Q25 | Prometheus Target Health Table | status=200 frames=2 samples=1
+
+Total queries: 25 | Passed: 25 | Failed: 0

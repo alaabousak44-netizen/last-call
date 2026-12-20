@@ -1,0 +1,11 @@
+=== Backend Production Build (NestJS) ===
+Date: 2026-12-21T00:59:22+03:00
+Command: npm run build
+WorkingDir: C:\Users\alaab\Desktop\last-call11111111\ElaaProject-main\back
+
+
+> elaa-backend@0.0.1 build
+> nest build
+
+
+=== Exit Code: 0 ===

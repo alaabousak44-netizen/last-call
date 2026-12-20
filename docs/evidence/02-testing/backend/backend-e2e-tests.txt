@@ -1,0 +1,192 @@
+=== Backend E2E Tests (Vitest + Supertest + Embedded PostgreSQL 17) ===
+Date: 2026-12-21T00:59:39+03:00
+Command: npm run test:e2e
+WorkingDir: C:\Users\alaab\Desktop\last-call11111111\ElaaProject-main\back
+
+
+> elaa-backend@0.0.1 test:e2e
+> vitest run --config ./vitest.config.e2e.ts
+
+
+ RUN  v4.1.12 C:/Users/alaab/Desktop/last-call11111111/ElaaProject-main/back
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+The files belonging to this database system will be owned by user "alaab".
+This user must also own the server process.
+
+
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+Data page checksums are disabled.
+
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+
+
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+fixing permissions on existing directory C:/Users/alaab/AppData/Local/Temp/lastcall-pg-e2e-I4XEsv ... 
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+ok
+
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+creating subdirectories ... 
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+ok
+
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+selecting dynamic shared memory implementation ... windows
+
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+selecting default "max_connections" ... 
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+100
+selecting default "shared_buffers" ... 
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+128MB
+selecting default time zone ... 
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+Europe/Istanbul
+creating configuration files ... 
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+ok
+running bootstrap script ... 
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+ok
+
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+performing post-bootstrap initialization ... 
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+ok
+syncing data to disk ... 
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+ok
+
+Success. You can now start the database server using:
+
+    ^"C^:^\Users^\alaab^\Desktop^\last^-call11111111^\ElaaProject^-main^\back^\node^_modules^\^@embedded^-postgres^\windows^-x64^\native^\bin^\pg^_ctl^" -D ^"C^:^\Users^\alaab^\AppData^\Local^\Temp^\lastcall^-pg^-e2e^-I4XEsv^" -l logfile start
+
+
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+2026-12-21 00:59:55.339 +03 [27120] LOG:  starting PostgreSQL 17.12 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+2026-12-21 00:59:55.346 +03 [27120] LOG:  listening on IPv6 address "::1", port 54329
+
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+2026-12-21 00:59:55.346 +03 [27120] LOG:  listening on IPv4 address "127.0.0.1", port 54329
+
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+2026-12-21 00:59:55.418 +03 [21472] LOG:  database system was shut down at 2026-12-21 00:59:51 +03
+
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+2026-12-21 00:59:55.453 +03 [27120] LOG:  database system is ready to accept connections
+
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17) > enforces auth, rate limiting, visibility, image removal, snapshots, concurrency, pickup verification & expiration
+2026-12-21 01:00:06.266 +03 [4976] ERROR:  duplicate key value violates unique constraint "User_email_key"
+2026-12-21 01:00:06.266 +03 [4976] DETAIL:  Key (email)=(partner-a@lastcall.com.tr) already exists.
+2026-12-21 01:00:06.266 +03 [4976] STATEMENT:  INSERT INTO "public"."User" ("id","firstName","lastName","email","passwordHash","phone","role","createdAt","updatedAt") VALUES ($1,$2,$3,$4,$5,$6,CAST($7::text AS "public"."Role"),$8,$9) RETURNING "public"."User"."id"
+
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17) > enforces auth, rate limiting, visibility, image removal, snapshots, concurrency, pickup verification & expiration
+2026-12-21 01:00:07.779 +03 [28220] ERROR:  new row for relation "Offer" violates check constraint "Offer_availableQuantity_bounds_chk"
+2026-12-21 01:00:07.779 +03 [28220] DETAIL:  Failing row contains (ce90842d-ac29-4d0d-a4e3-cdb004dcb6c2, 3f44edc2-68ea-43e9-8cbb-fb3478614779, Alsancak Baklava Box, Fresh pistachio baklava boxed for evening collection., PASTRIES, null, 42000, 22000, 12, 13, 2026-12-20 22:30:07.036, 2026-12-21 03:00:07.037, ACTIVE, 2026-12-20 22:00:07.247, 2026-12-20 22:00:07.58, 4762).
+2026-12-21 01:00:07.779 +03 [28220] STATEMENT:  UPDATE "Offer" SET "availableQuantity" = "totalQuantity" + 1 WHERE "id" = $1
+
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17) > enforces auth, rate limiting, visibility, image removal, snapshots, concurrency, pickup verification & expiration
+2026-12-21 01:00:07.782 +03 [28220] ERROR:  new row for relation "Offer" violates check constraint "Offer_discounted_lt_original_chk"
+2026-12-21 01:00:07.782 +03 [28220] DETAIL:  Failing row contains (ce90842d-ac29-4d0d-a4e3-cdb004dcb6c2, 3f44edc2-68ea-43e9-8cbb-fb3478614779, Alsancak Baklava Box, Fresh pistachio baklava boxed for evening collection., PASTRIES, null, 42000, 42000, 12, 8, 2026-12-20 22:30:07.036, 2026-12-21 03:00:07.037, ACTIVE, 2026-12-20 22:00:07.247, 2026-12-20 22:00:07.58, 4762).
+2026-12-21 01:00:07.782 +03 [28220] STATEMENT:  UPDATE "Offer" SET "discountedPriceKurus" = "originalPriceKurus" WHERE "id" = $1
+
+
+stdout | test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17) > enforces auth, rate limiting, visibility, image removal, snapshots, concurrency, pickup verification & expiration
+2026-12-21 01:00:07.784 +03 [28220] ERROR:  new row for relation "Reservation" violates check constraint "Reservation_quantity_positive_chk"
+2026-12-21 01:00:07.784 +03 [28220] DETAIL:  Failing row contains (a1b8a4c8-f55b-4e27-9517-370812ae610f, 7ff70d2a-4c83-4faa-a7c3-88300b89842e, 31618362-23d6-4a9a-9803-4fb07c126c30, 0, 12000, LC-3YBZ3M, PICKED_UP, 2026-12-21 01:00:07.709, null, 2026-12-20 22:00:07.443, 2026-12-21 01:00:07.709, null, 30000, 12000).
+2026-12-21 01:00:07.784 +03 [28220] STATEMENT:  UPDATE "Reservation" SET "quantity" = 0 WHERE "id" = $1
+
+
+ ❯ test/app.e2e-spec.ts (6 tests | 1 failed) 53541ms
+     ✓ GET /health returns 200 and database up 60ms
+     ✓ GET /metrics exposes Prometheus metrics and excludes /metrics scrapes from HTTP counters 37ms
+     ✓ enforces auth, rate limiting, visibility, image removal, snapshots, concurrency, pickup verification & expiration  1794ms
+     × enforces exact pickupStartAt / pickupEndAt boundaries, invalid codes, cross-business isolation, and concurrent verification atomicity 231ms
+     ✓ paginates partner offers and customer active reservations accurately across pages with status filters  419ms
+     ✓ DatabaseBootstrapService is idempotent, protects customer & unrelated partner collisions, and never overwrites edited offers 159ms
+node.exe : 
+Au caractère Ligne:1 : 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17)
+Error: Hook timed out in 30000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ test/app.e2e-spec.ts:81:3
+     79|   }, 60_000);
+     80|
+     81|   afterAll(async () => {
+       |   ^
+     82|     if (app) {
+     83|       await app.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/app.e2e-spec.ts > LastCall API (e2e against real PostgreSQL 17) > enforces exact pickupStartAt / 
+pickupEndAt boundaries, invalid codes, cross-business isolation, and concurrent verification atomicity
+Error: expected 200 "OK", got 409 "Conflict"
+ ❯ test/app.e2e-spec.ts:769:10
+    767|         .set('Cookie', partnerWCookie)
+    768|         .send({ pickupCode: resExactStart.pickupCode })
+    769|         .expect(200);
+       |          ^
+    770|       expect(exactStartOk.body.reservation.status).toBe('PICKED_UP');
+    771|
+ ❯ Test._assertStatus node_modules/supertest/lib/test.js:535:14
+ ❯ node_modules/supertest/lib/test.js:591:13
+ ❯ Test._assertFunction node_modules/supertest/lib/test.js:568:13
+ ❯ Test.assert node_modules/supertest/lib/test.js:432:23
+ ❯ localAssert node_modules/supertest/lib/test.js:382:38
+ ❯ Server.<anonymous> node_modules/supertest/lib/test.js:126:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  00:59:41
+   Duration  56.98s (transform 1.26s, setup 0ms, import 2.87s, tests 53.54s, environment 0ms)
+
+
+=== Exit Code: 1 ===
