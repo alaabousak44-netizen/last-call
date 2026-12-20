@@ -96,6 +96,25 @@ describe('LastCall API (e2e against real PostgreSQL 17)', () => {
     expect(res.body.database).toBe('up');
   });
 
+  it('GET /metrics exposes Prometheus metrics and excludes /metrics scrapes from HTTP counters', async () => {
+    const server = app.getHttpServer();
+    await request(server).get('/health').expect(200);
+    await request(server).get('/api/v1/does-not-exist/sensitive-id-123').expect(404);
+
+    const res = await request(server).get('/metrics').expect(200);
+    expect(res.headers['content-type']).toContain('text/plain');
+    expect(res.text).toContain('process_cpu_');
+    expect(res.text).toContain('process_resident_memory_bytes');
+    expect(res.text).toContain('nodejs_heap_size_used_bytes');
+    expect(res.text).toContain('http_requests_total');
+    expect(res.text).toContain('http_request_duration_seconds');
+    expect(res.text).toContain('http_requests_in_progress');
+    expect(res.text).toContain('route="/health",status_code="200"');
+    expect(res.text).toContain('route="unmatched",status_code="404"');
+    expect(res.text).not.toContain('sensitive-id-123');
+    expect(res.text).not.toContain('route="/metrics"');
+  });
+
   it('enforces auth, rate limiting, visibility, image removal, snapshots, concurrency, pickup verification & expiration', async () => {
     const server = app.getHttpServer();
     const { PrismaService } = await import('../src/prisma/prisma.service.js');

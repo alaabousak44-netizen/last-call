@@ -155,13 +155,18 @@ On startup, the backend container automatically:
 2. Builds a URL-encoded PostgreSQL connection string from `POSTGRES_*` (using internal service DNS `postgres:5432`) and applies forward-only migrations (`node scripts/prisma-env.mjs migrate deploy`).
 3. Starts the NestJS API on port `3001` (running opt-in demo partner bootstrap only when `DB_BOOTSTRAP_PARTNERS=true`), followed by the Next.js standalone frontend on port `3000`.
 
-### 3. Access the Running Application
+### 3. Access the Running Application & Monitoring
 | Service | URL |
 |---------|-----|
 | **Frontend Marketplace** | http://localhost:3000 |
 | **Backend REST API** | http://localhost:3001/api/v1 |
 | **Swagger / OpenAPI Docs** | http://localhost:3001/api/docs |
 | **Health Check** | http://localhost:3001/health |
+| **Prometheus Metrics** | http://localhost:3001/metrics |
+| **Prometheus UI** | http://localhost:9090 |
+| **Grafana Dashboards** | http://localhost:3002 |
+
+For full monitoring architecture, dashboard panel queries, required Grafana env vars, and troubleshooting, see [docs/MONITORING.md](docs/MONITORING.md).
 
 ### 4. Inspect Health, Logs & Stop Safely
 ```bash

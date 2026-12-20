@@ -39,6 +39,7 @@ async function bootstrap(): Promise<void> {
     port,
     trustProxy,
     healthUrl: `http://localhost:${port}/health`,
+    metricsUrl: `http://localhost:${port}/metrics`,
     docsUrl: `http://localhost:${port}/api/docs`,
   });
 }

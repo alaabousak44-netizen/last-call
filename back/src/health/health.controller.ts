@@ -6,7 +6,7 @@ import { PrismaService } from '../prisma/prisma.service.js';
 @ApiTags('Health')
 @Controller('health')
 export class HealthController {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) { }
 
   @Public()
   @Get()

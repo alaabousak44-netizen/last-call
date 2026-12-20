@@ -6,6 +6,8 @@ import { parseAllowedOrigins } from './common/config/security.config.js';
 import { AUTH_COOKIE_NAME } from './common/constants/auth.constants.js';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
 import { RequestLoggingInterceptor } from './common/interceptors/request-logging.interceptor.js';
+import { createHttpMetricsMiddleware } from './metrics/metrics.middleware.js';
+import { MetricsService } from './metrics/metrics.service.js';
 
 export function configureApp(app: INestApplication): void {
   if ('useBodyParser' in app && typeof app.useBodyParser === 'function') {
@@ -15,9 +17,10 @@ export function configureApp(app: INestApplication): void {
   }
 
   app.use(cookieParser());
+  app.use(createHttpMetricsMiddleware(app.get(MetricsService)));
 
   app.setGlobalPrefix('api/v1', {
-    exclude: ['health'],
+    exclude: ['health', 'metrics'],
   });
 
   const allowedOrigins = parseAllowedOrigins(process.env.FRONTEND_URL);
