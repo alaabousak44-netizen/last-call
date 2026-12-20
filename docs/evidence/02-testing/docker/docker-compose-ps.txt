@@ -1,12 +1,14 @@
-=== Docker Compose Service Status ===
-Date: 2026-12-21T00:59:58+03:00
+=== Docker Compose Service Status (7 services) ===
+Date: 2026-12-21T01:26:54+03:00
 Command: docker compose ps
 
-NAME                  IMAGE                                                                     COMMAND                  SERVICE      CREATED             STATUS                    PORTS
-lastcall-backend      sha256:4ae053cdf6421f66eb18f6a1bb8c6696b88c453dd089f2ac800558f8d670df9c   "./docker-entrypoint…"   backend      About an hour ago   Up 25 minutes (healthy)   0.0.0.0:3001->3001/tcp, [::]:3001->3001/tcp
-lastcall-frontend     sha256:ecf0131fb4e9fd409ed48419e830151e1623845470a496673ab3d74a27ddba7e   "docker-entrypoint.s…"   frontend     2 hours ago         Up 25 minutes (healthy)   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
-lastcall-grafana      grafana/grafana:11.6.0                                                    "/run.sh"                grafana      37 minutes ago      Up 25 minutes (healthy)   127.0.0.1:3002->3000/tcp
-lastcall-postgres     postgres:17-alpine                                                        "docker-entrypoint.s…"   postgres     2 hours ago         Up 25 minutes (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
-lastcall-prometheus   prom/prometheus:v3.2.1                                                    "/bin/prometheus --c…"   prometheus   About an hour ago   Up 25 minutes (healthy)   127.0.0.1:9090->9090/tcp
+NAME                  IMAGE                       COMMAND                  SERVICE      CREATED             STATUS                    PORTS
+lastcall-alloy        grafana/alloy:v1.7.5        "/bin/alloy run --se…"   alloy        4 minutes ago       Up 2 minutes (healthy)    
+lastcall-backend      elaaproject-main-backend    "./docker-entrypoint…"   backend      4 minutes ago       Up 4 minutes (healthy)    0.0.0.0:3001->3001/tcp, [::]:3001->3001/tcp
+lastcall-frontend     elaaproject-main-frontend   "docker-entrypoint.s…"   frontend     4 minutes ago       Up 4 minutes (healthy)    0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+lastcall-grafana      grafana/grafana:11.6.0      "/run.sh"                grafana      About an hour ago   Up 3 minutes (healthy)    127.0.0.1:3002->3000/tcp
+lastcall-loki         grafana/loki:3.4.2          "/usr/bin/loki -conf…"   loki         4 minutes ago       Up 2 minutes (healthy)    3100/tcp
+lastcall-postgres     postgres:17-alpine          "docker-entrypoint.s…"   postgres     2 hours ago         Up 52 minutes (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+lastcall-prometheus   prom/prometheus:v3.2.1      "/bin/prometheus --c…"   prometheus   About an hour ago   Up 52 minutes (healthy)   127.0.0.1:9090->9090/tcp
 
 === Exit Code: 0 ===

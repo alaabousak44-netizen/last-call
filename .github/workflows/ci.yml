@@ -148,5 +148,14 @@ jobs:
       - name: Validate Docker Compose configuration
         run: docker compose config --quiet
 
+      - name: Validate Grafana Loki configuration
+        run: docker run --rm -v "$PWD/monitoring/loki/loki-config.yml:/etc/loki/loki-config.yml:ro" grafana/loki:3.4.2 -verify-config -config.file=/etc/loki/loki-config.yml
+
+      - name: Validate Grafana Alloy configuration
+        run: docker run --rm -v "$PWD/monitoring/alloy/config.alloy:/etc/alloy/config.alloy:ro" grafana/alloy:v1.7.5 fmt --test /etc/alloy/config.alloy
+
+      - name: Validate Grafana dashboard JSON files
+        run: python3 -c "import glob, json; [json.load(open(p)) for p in glob.glob('monitoring/grafana/dashboards/*.json')]"
+
       - name: Build backend and frontend Docker images
         run: docker compose build --pull backend frontend

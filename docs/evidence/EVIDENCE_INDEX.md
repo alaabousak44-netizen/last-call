@@ -11,13 +11,13 @@
 
 | Metric | Count |
 |--------|------:|
-| Total PNG screenshots captured | **34** |
+| Total PNG screenshots captured | **41** |
 | Invalid / corrupted PNGs | **0** |
 | Duplicate PNGs | **0** |
-| Raw `.txt` command / verification outputs | **18** |
-| Checks / Evidence entries **PASS** | **50** |
+| Raw `.txt` command / verification outputs | **19** |
+| Checks / Evidence entries **PASS** | **58** |
 | Checks / Evidence entries **PARTIAL / FAIL** | **1** (`TEST-BE-05`: local Windows E2E `5/6`; passed on Linux GitHub Actions CI) |
-| Areas **NOT VERIFIED / NOT IMPLEMENTED** | **1** (Loki + Grafana Alloy centralized logging) |
+| Areas **NOT VERIFIED / NOT IMPLEMENTED** | **0** (Bonus Phase Loki + Grafana Alloy now implemented and verified) |
 
 > **Security & Privacy Note:** No real personal accounts, passwords, JWT tokens, cookies, or database credentials appear in any screenshot or text output. The disposable customer account (`evidence.customer.1797804061230@lastcall.test`) and its single reservation were **deleted from PostgreSQL immediately after screenshot capture** (restoring DB counts to 5 users and 1 pre-existing reservation). Partner Studio displays uncollected codes masked (`LC-••••••`).
 
@@ -92,7 +92,7 @@ Folder: `docs/evidence/01-application/mobile/`
 | ID | File | Command | Result | Status |
 |----|------|---------|--------|--------|
 | TEST-DK-01 | `docker-compose-config.txt` | `docker compose config --quiet` | Valid configuration (exit `0`) | PASS |
-| TEST-DK-02 | `docker-compose-ps.txt` | `docker compose ps` | All 5 containers `Up (healthy)` (exit `0`) | PASS |
+| TEST-DK-02 | `docker-compose-ps.txt` | `docker compose ps` | All 7 containers `Up (healthy)` (exit `0`) | PASS |
 | TEST-DK-03 | `docker-compose-logs-tail.txt` | `docker compose logs --no-color --tail=40 ...` | Recent logs for backend, frontend, prometheus, grafana, postgres | PASS |
 
 ---
@@ -104,7 +104,7 @@ Folder: `docs/evidence/03-docker-infrastructure/`
 | ID | File | Description | Component | Status |
 |----|------|-------------|-----------|--------|
 | INFRA-01 | `01-backend-health-endpoint.png` | Browser capture of `http://localhost:3001/health` JSON response | `lastcall-backend` + `lastcall-postgres` | PASS |
-| INFRA-02 | `docker-infrastructure-summary.txt` | Running containers, `elaaproject-main_lastcall_network` bridge inspection, and 3 persistent volumes (`pgdata`, `prometheus_data`, `grafana_data`) | Docker Compose infrastructure | PASS |
+| INFRA-02 | `docker-infrastructure-summary.txt` | Running containers, `elaaproject-main_lastcall_network` bridge inspection, and 5 persistent volumes (`pgdata`, `prometheus_data`, `grafana_data`, `loki_data`, `alloy_data`) | Docker Compose infrastructure | PASS |
 
 *(Docker Desktop GUI screenshots were not captured because commands executed in a headless shell session; `docker compose ps`, `docker network inspect`, and `docker volume ls` outputs are preserved verbatim.)*
 
@@ -135,22 +135,29 @@ Folder: `docs/evidence/05-grafana-monitoring/`
 |----|------|-------------|---------|--------|
 | GRAF-01 | `01-grafana-home.png` | Grafana Home page (authenticated) | Confirms data source & dashboard setup marked `COMPLETE` | PASS |
 | GRAF-02 | `02-grafana-prometheus-datasource.png` | Provisioned Prometheus data source | Shows green `Successfully queried the Prometheus API.` verification | PASS |
-| GRAF-03 | `03-grafana-dashboard-overview.png` | Dashboard top section | Target health (`UP`), uptime, request rate, error ratio, in-progress, traffic, status codes | PASS |
-| GRAF-04 | `04-grafana-dashboard-http-traffic.png` | Dashboard HTTP section | Error rate (`4xx`/`5xx`), latency percentiles (`p50`/`p95`/`p99`), in-progress, top routes | PASS |
-| GRAF-05 | `05-grafana-dashboard-inprogress-routes.png` | Dashboard mid section | In-progress by method, top 10 routes, CPU/memory transition | PASS |
-| GRAF-06 | `06-grafana-dashboard-runtime-and-targets.png` | Dashboard bottom section | Backend CPU, memory RSS, Node.js heap, event loop lag, Target Health table (`UP`) | PASS |
-| GRAF-07 | `08-grafana-dashboard-fullpage.png` | Full-dashboard capture (`1440 × 2250`) | All 17 panels rendered simultaneously with live real metrics | PASS |
+| GRAF-03 | `03-grafana-dashboard-overview.png` | Dashboard top section (full banner shows `Alaa Boussak — Student ID: 20232022083`) | Target health (`UP`), uptime, request rate, error ratio, in-progress, traffic, status codes | PASS |
+| GRAF-04 | `04-grafana-dashboard-http-traffic.png` | Dashboard HTTP section (breadcrumb truncated to `LastCall Backend Monitoring — Alaa Bo...`) | Error rate (`4xx`/`5xx`), latency percentiles (`p50`/`p95`/`p99`), in-progress, top routes | PASS |
+| GRAF-05 | `05-grafana-dashboard-inprogress-routes.png` | Dashboard mid section (breadcrumb truncated to `LastCall Backend Monitoring — Alaa Bo...`) | In-progress by method, top 10 routes, CPU/memory transition | PASS |
+| GRAF-06 | `06-grafana-dashboard-runtime-and-targets.png` | Dashboard bottom section (breadcrumb truncated to `LastCall Backend Monitoring — Alaa Bo...`) | Backend CPU, memory RSS, Node.js heap, event loop lag, Target Health table (`UP`) | PASS |
+| GRAF-07 | `08-grafana-dashboard-fullpage.png` | Full-dashboard capture (`1440 × 2350`, full banner shows `Alaa Boussak — Student ID: 20232022083`) | All panels rendered simultaneously with live real metrics | PASS |
 | GRAF-08 | `grafana-verification.txt` | Raw Grafana API verification | Confirms datasource, dashboard provisioning, and **25/25 panel PromQL queries PASS** | PASS |
 
 ---
 
-## 7. Loki & Grafana Alloy Logging Evidence
+## 7. Loki & Grafana Alloy Logging Evidence (Bonus Phase)
 
 Folder: `docs/evidence/06-loki-alloy-logging/`
 
-| ID | File | Description | Status |
-|----|------|-------------|--------|
-| LOG-01 | `NOT_IMPLEMENTED.md` | Honest inspection record confirming Loki and Grafana Alloy are not present in `docker-compose.yml` or `monitoring/` as of commit `0be3231`. No fake screenshots were created. | NOT VERIFIED |
+| ID | File | Description | Purpose / Verification | Status |
+|----|------|-------------|------------------------|--------|
+| LOG-01 | `01-grafana-loki-datasource.png` | Provisioned Loki datasource (`http://loki:3100`) | Shows green `Data source successfully connected.` banner | PASS |
+| LOG-02 | `02-grafana-explore-backend-logs.png` | Grafana Explore `{service="backend"}` | Real NestJS JSON logs (`info: 91`, `warn: 4`) and low-cardinality labels | PASS |
+| LOG-03 | `03-grafana-explore-frontend-logs.png` | Grafana Explore `{service="frontend"}` | Real Next.js server logs | PASS |
+| LOG-04 | `04-grafana-explore-postgres-logs.png` | Grafana Explore `{service="postgres"}` | Real PostgreSQL 17 logs (`error: 5`, `info: 28`) | PASS |
+| LOG-05 | `05-grafana-logging-dashboard-overview.png` | Logging dashboard top section | Shows `Alaa Boussak — Student ID: 20232022083` banner, counts, volume & severity | PASS |
+| LOG-06 | `06-grafana-logging-dashboard-errors.png` | Logging dashboard errors & warnings | Real PostgreSQL error logs, warning logs with structured metadata | PASS |
+| LOG-07 | `07-grafana-logging-dashboard-fullpage.png` | Full logging dashboard (`1440 × 2250`) | All 13 LogQL panels + identity banner rendered with real collected logs | PASS |
+| LOG-08 | `loki-alloy-verification.txt` | Raw Loki/Grafana API & redaction scan output | Labels, all 3 services, `13/13` panel queries PASS, `0` leaked secrets | PASS |
 
 ---
 
@@ -169,7 +176,8 @@ Folder: `docs/evidence/07-ci-cd/`
 
 ## 9. Known Limitations & Notes for Report Generation
 
-1. **Loki & Grafana Alloy not implemented** — Phase 4 centralized logging is not yet in the repository; `06-loki-alloy-logging/NOT_IMPLEMENTED.md` documents this explicitly.
-2. **Local Windows backend E2E test (`TEST-BE-05`)** — 5/6 passed; the exact `pickupStartAt` boundary test returned `409 Conflict` instead of `200 OK` locally on Windows, while Linux GitHub Actions CI passed all jobs (`0be3231` and `96bc6ab`).
-3. **Terminal / Docker Desktop screenshots** — Raw `.txt` outputs are preserved verbatim rather than drawing synthetic terminal images, and headless browser execution did not capture Docker Desktop's native GUI.
-4. **Customer Dashboard pickup code** — Screenshot `APP-06` shows the disposable test reservation code `LC-59K2DB` generated for a temporary account; both the reservation and user account were deleted immediately after capture so the code is permanently invalid.
+1. **Local Windows backend E2E test (`TEST-BE-05`)** — 5/6 passed; the exact `pickupStartAt` boundary test returned `409 Conflict` instead of `200 OK` locally on Windows, while Linux GitHub Actions CI passed all jobs (`0be3231` and `96bc6ab`).
+2. **Terminal / Docker Desktop screenshots** — Raw `.txt` outputs are preserved verbatim rather than drawing synthetic terminal images, and headless browser execution did not capture Docker Desktop's native GUI.
+3. **Customer Dashboard pickup code** — Screenshot `APP-06` shows the disposable test reservation code `LC-59K2DB` generated for a temporary account; both the reservation and user account were deleted immediately after capture so the code is permanently invalid.
+4. **Backend/Frontend Error Logs panels (`LOG-07`)** — Display `"No data"` honestly because no `5xx` or unhandled runtime errors occurred in `backend` or `frontend` during the healthy capture window.
+5. **Browser console logs** — Client-side browser logs are not collected by Docker stdout/stderr (documented in `docs/LOGGING.md`).

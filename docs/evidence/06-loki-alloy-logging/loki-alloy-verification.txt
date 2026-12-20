@@ -1,0 +1,36 @@
+=== Loki + Grafana Alloy Centralized Logging Verification ===
+Student: Alaa Boussak (20232022083)
+Date: 2026-12-21T01:26:55+03:00
+
+Loki /ready: ready
+Loki label names: {"status":"success","data":["container","environment","level","service","service_name"]}
+Loki service values: {"status":"success","data":["backend","frontend","postgres"]}
+Loki level values: {"status":"success","data":["error","info","warn"]}
+
+--- Grafana Datasources ---
+uid=loki name=Loki type=loki url=http://loki:3100 isDefault=False
+uid=prometheus name=Prometheus type=prometheus url=http://prometheus:9090 isDefault=True
+
+--- Logging Dashboard Panel Queries ---
+Dashboard: title='LastCall Centralized Logging â Alaa Boussak (20232022083)' uid=lastcall-logging-overview panels=18
+[PASS] L1 | Total Log Lines (Range) | status=200
+[PASS] L2 | Error Logs (All Services) | status=200
+[PASS] L3 | Warning Logs (All Services) | status=200
+[PASS] L4 | Active Reporting Services | status=200
+[PASS] L5 | Total Log Volume by Service | status=200
+[PASS] L6 | Logs Grouped by Severity | status=200
+[PASS] L7 | Backend Log Activity Over Time | status=200
+[PASS] L8 | PostgreSQL Log Activity Over Time | status=200
+[PASS] L9 | Backend Error Logs | status=200
+[PASS] L10 | Frontend Error Logs | status=200
+[PASS] L11 | PostgreSQL Error Logs | status=200
+[PASS] L12 | Warning Logs | status=200
+[PASS] L13 | Recent Logs (Filtered by Service & Search) | status=200
+
+Total queries: 13 | Passed: 13 | Failed: 0
+
+--- Security Redaction Scan (Loki) ---
+[test_password] matches=0 status=200
+[test_bearer_token] matches=0 status=200
+[postgres_password] matches=0 status=200
+[jwt_secret] matches=0 status=200

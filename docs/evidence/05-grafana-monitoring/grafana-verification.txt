@@ -1,9 +1,10 @@
 === Grafana Provisioning & Dashboard Query Evidence ===
-Date: 2026-12-21T01:03:31+03:00
+Student: Alaa Boussak (20232022083)
+Date: 2026-12-21T01:14:41+03:00
 
 Health: database=ok version=11.6.0
 Datasource: uid=prometheus name=Prometheus type=prometheus url=http://prometheus:9090 isDefault=True
-Dashboard: title='LastCall Backend Monitoring' uid=lastcall-backend-overview folder='LastCall' refresh=15s panels=21
+Dashboard: title='LastCall Backend Monitoring â Alaa Boussak (20232022083)' uid=lastcall-backend-overview folder='LastCall' refresh=15s panels=22
 
 --- Panel PromQL Verification ---
 [PASS] Q1 | Backend Target Health | status=200 frames=1 samples=1
@@ -20,7 +21,7 @@ Dashboard: title='LastCall Backend Monitoring' uid=lastcall-backend-overview fol
 [PASS] Q12 | HTTP Request Duration (p50, p95, p99) | status=200 frames=1 samples=61
 [PASS] Q13 | HTTP Request Duration (p50, p95, p99) | status=200 frames=1 samples=61
 [PASS] Q14 | Requests Currently In Progress by Method | status=200 frames=4 samples=61
-[PASS] Q15 | Top 10 Routes by Request Rate | status=200 frames=16 samples=59
+[PASS] Q15 | Top 10 Routes by Request Rate | status=200 frames=16 samples=15
 [PASS] Q16 | Backend CPU Usage | status=200 frames=1 samples=61
 [PASS] Q17 | Backend CPU Usage | status=200 frames=1 samples=61
 [PASS] Q18 | Backend CPU Usage | status=200 frames=1 samples=61

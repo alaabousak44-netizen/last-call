@@ -8,24 +8,21 @@ import {
 } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { type Observable, tap } from 'rxjs';
-import type { AuthenticatedUser } from '../types/authenticated-user.type.js';
+import { isMetricsPath, normalizeMethod, normalizeRoute } from '../../metrics/metrics.service.js';
 
 interface RequestWithContext extends Request {
   requestId?: string;
-  user?: AuthenticatedUser;
 }
 
-function sanitizePath(rawUrl: string | undefined): string {
-  if (!rawUrl) {
-    return '/';
-  }
-  const queryStart = rawUrl.indexOf('?');
-  return queryStart >= 0 ? rawUrl.slice(0, queryStart) : rawUrl;
+export function resolveRequestId(incomingHeader: string | undefined): string {
+  return incomingHeader && /^[\w.-]{1,128}$/.test(incomingHeader) ? incomingHeader : randomUUID();
 }
 
 @Injectable()
 export class RequestLoggingInterceptor implements NestInterceptor {
   private readonly logger = new Logger('HTTP');
+  private readonly service = 'lastcall-backend';
+  private readonly environment = process.env.NODE_ENV ?? 'development';
 
   intercept(context: ExecutionContext, next: CallHandler): Observable<unknown> {
     if (context.getType() !== 'http') {
@@ -36,61 +33,60 @@ export class RequestLoggingInterceptor implements NestInterceptor {
     const req = http.getRequest<RequestWithContext>();
     const res = http.getResponse<Response>();
 
-    const incomingId = req.header('x-request-id');
-    const requestId =
-      incomingId && /^[\w.-]{1,128}$/.test(incomingId) ? incomingId : randomUUID();
-
+    const requestId = req.requestId ?? resolveRequestId(req.header('x-request-id'));
     req.requestId = requestId;
     res.setHeader('X-Request-Id', requestId);
 
-    const safePath = sanitizePath(req.originalUrl ?? req.url);
-    const startedAt = Date.now();
+    const rawUrl = req.originalUrl ?? req.url;
+    if (isMetricsPath(rawUrl)) {
+      return next.handle();
+    }
+
+    const method = normalizeMethod(req.method);
+    const startedAt = process.hrtime.bigint();
 
     return next.handle().pipe(
       tap({
         next: () => {
-          const durationMs = Date.now() - startedAt;
-          this.logger.log(
-            JSON.stringify({
-              timestamp: new Date().toISOString(),
-              level: 'info',
-              message: 'Request completed',
-              requestId,
-              method: req.method,
-              path: safePath,
-              statusCode: res.statusCode,
-              durationMs,
-              userId: req.user?.id ?? null,
-              role: req.user?.role ?? null,
-            }),
-          );
-        },
-        error: (err: unknown) => {
-          const durationMs = Date.now() - startedAt;
-          const statusCode =
-            typeof err === 'object' &&
-              err !== null &&
-              'getStatus' in err &&
-              typeof err.getStatus === 'function'
-              ? (err.getStatus() as number)
-              : 500;
+          const durationMs = Number((process.hrtime.bigint() - startedAt) / 1_000_000n);
+          const statusCode = res.statusCode;
+          const route = normalizeRoute(req, statusCode);
 
-          const logPayload = JSON.stringify({
-            timestamp: new Date().toISOString(),
-            level: statusCode >= 500 ? 'error' : 'warn',
-            message: 'Request failed',
+          this.logger.log('Request completed', {
+            service: this.service,
+            environment: this.environment,
             requestId,
-            method: req.method,
-            path: safePath,
+            method,
+            route,
             statusCode,
             durationMs,
-            userId: req.user?.id ?? null,
           });
+        },
+        error: (err: unknown) => {
+          const durationMs = Number((process.hrtime.bigint() - startedAt) / 1_000_000n);
+          const statusCode =
+            typeof err === 'object' &&
+            err !== null &&
+            'getStatus' in err &&
+            typeof err.getStatus === 'function'
+              ? (err.getStatus() as number)
+              : 500;
+          const route = normalizeRoute(req, statusCode);
+
+          const meta = {
+            service: this.service,
+            environment: this.environment,
+            requestId,
+            method,
+            route,
+            statusCode,
+            durationMs,
+          };
 
           if (statusCode >= 500) {
-            this.logger.error(logPayload);
+            this.logger.error('Request failed', meta);
           } else {
-            this.logger.warn(logPayload);
+            this.logger.warn('Request failed', meta);
           }
         },
       }),

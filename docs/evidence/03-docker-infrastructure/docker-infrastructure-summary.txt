@@ -1,19 +1,23 @@
-=== Docker Infrastructure Summary ===
-Date: 2026-12-21T00:59:58+03:00
+=== Docker Infrastructure Summary (7 services) ===
+Date: 2026-12-21T01:26:55+03:00
 
 --- Containers ---
-NAMES                 IMAGE                    STATUS                    PORTS
-lastcall-grafana      grafana/grafana:11.6.0   Up 25 minutes (healthy)   127.0.0.1:3002->3000/tcp
-lastcall-backend      4ae053cdf642             Up 25 minutes (healthy)   0.0.0.0:3001->3001/tcp, [::]:3001->3001/tcp
-lastcall-prometheus   prom/prometheus:v3.2.1   Up 25 minutes (healthy)   127.0.0.1:9090->9090/tcp
-lastcall-frontend     ecf0131fb4e9             Up 25 minutes (healthy)   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
-lastcall-postgres     postgres:17-alpine       Up 25 minutes (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+NAMES                 IMAGE                       STATUS                    PORTS
+lastcall-frontend     elaaproject-main-frontend   Up 4 minutes (healthy)    0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+lastcall-alloy        grafana/alloy:v1.7.5        Up 2 minutes (healthy)    
+lastcall-loki         grafana/loki:3.4.2          Up 2 minutes (healthy)    3100/tcp
+lastcall-backend      elaaproject-main-backend    Up 4 minutes (healthy)    0.0.0.0:3001->3001/tcp, [::]:3001->3001/tcp
+lastcall-grafana      grafana/grafana:11.6.0      Up 3 minutes (healthy)    127.0.0.1:3002->3000/tcp
+lastcall-prometheus   prom/prometheus:v3.2.1      Up 52 minutes (healthy)   127.0.0.1:9090->9090/tcp
+lastcall-postgres     postgres:17-alpine          Up 52 minutes (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
 
 --- Network ---
-elaaproject-main_lastcall_network | Driver: bridge | Containers: lastcall-grafana (172.18.0.6/16); lastcall-frontend (172.18.0.4/16); lastcall-prometheus (172.18.0.5/16); lastcall-backend (172.18.0.3/16); lastcall-postgres (172.18.0.2/16); 
+elaaproject-main_lastcall_network | Driver: bridge | Containers: lastcall-backend (172.18.0.4/16); lastcall-frontend (172.18.0.7/16); lastcall-grafana (172.18.0.6/16); lastcall-prometheus (172.18.0.5/16); lastcall-alloy (172.18.0.8/16); lastcall-postgres (172.18.0.2/16); lastcall-loki (172.18.0.3/16); 
 
 --- Volumes ---
 DRIVER    VOLUME NAME
+local     elaaproject-main_lastcall_alloy_data
 local     elaaproject-main_lastcall_grafana_data
+local     elaaproject-main_lastcall_loki_data
 local     elaaproject-main_lastcall_pgdata
 local     elaaproject-main_lastcall_prometheus_data

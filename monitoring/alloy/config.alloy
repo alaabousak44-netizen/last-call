@@ -1,0 +1,190 @@
+// Grafana Alloy configuration for LastCall centralized logging.
+// Collects stdout/stderr from Docker Compose services (backend, frontend, postgres)
+// and forwards normalized, low-cardinality log streams to Grafana Loki.
+
+discovery.docker "lastcall_containers" {
+	host             = "unix:///var/run/docker.sock"
+	refresh_interval = "10s"
+}
+
+discovery.relabel "lastcall_logs" {
+	targets = discovery.docker.lastcall_containers.targets
+
+	// Collect only LastCall application containers (exclude unrelated Compose projects)
+	rule {
+		source_labels = ["__meta_docker_container_name"]
+		regex         = "/.*lastcall.*"
+		action        = "keep"
+	}
+
+	// Collect only backend, frontend, and postgres (exclude alloy, loki, prometheus, grafana)
+	rule {
+		source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+		regex         = "(backend|frontend|postgres)"
+		action        = "keep"
+	}
+
+	// Low-cardinality service label from Docker Compose metadata
+	rule {
+		source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+		target_label  = "service"
+	}
+
+	// Clean container name without leading slash
+	rule {
+		source_labels = ["__meta_docker_container_name"]
+		regex         = "/(.*)"
+		target_label  = "container"
+	}
+
+	// Constant environment label
+	rule {
+		replacement  = "docker"
+		target_label = "environment"
+	}
+}
+
+loki.source.docker "lastcall_docker" {
+	host             = "unix:///var/run/docker.sock"
+	targets          = discovery.docker.lastcall_containers.targets
+	relabel_rules    = discovery.relabel.lastcall_logs.rules
+	forward_to       = [loki.process.lastcall_pipeline.receiver]
+	refresh_interval = "10s"
+}
+
+loki.process "lastcall_pipeline" {
+	// ---------------------------------------------------------------------------
+	// 1. NestJS Backend structured JSON logs
+	// ---------------------------------------------------------------------------
+	stage.match {
+		selector = "{service=\"backend\"}"
+
+		stage.json {
+			expressions = {
+				raw_level   = "level",
+				msg         = "message",
+				context     = "context",
+				request_id  = "params.requestId",
+				http_method = "params.method",
+				http_route  = "params.route",
+				status_code = "params.statusCode",
+				duration_ms = "params.durationMs",
+			}
+		}
+
+		// Normalize NestJS log levels (log -> info, fatal -> error, verbose -> debug)
+		stage.template {
+			source   = "level"
+			template = "{{ if eq .raw_level \"log\" }}info{{ else if eq .raw_level \"fatal\" }}error{{ else if eq .raw_level \"verbose\" }}debug{{ else if eq .raw_level \"warn\" }}warn{{ else if eq .raw_level \"error\" }}error{{ else if eq .raw_level \"debug\" }}debug{{ else }}info{{ end }}"
+		}
+
+		stage.labels {
+			values = {
+				level = "",
+			}
+		}
+
+		// Keep high-cardinality correlation and HTTP fields as structured metadata (NOT indexed labels)
+		stage.structured_metadata {
+			values = {
+				context     = "",
+				request_id  = "",
+				http_method = "",
+				http_route  = "",
+				status_code = "",
+				duration_ms = "",
+			}
+		}
+	}
+
+	// ---------------------------------------------------------------------------
+	// 2. Next.js Frontend server logs (structured JSON errors + plain stdout/stderr)
+	// ---------------------------------------------------------------------------
+	stage.match {
+		selector = "{service=\"frontend\"}"
+
+		stage.json {
+			expressions = {
+				raw_level   = "level",
+				http_method = "method",
+				http_route  = "route",
+				status_code = "statusCode",
+			}
+		}
+
+		stage.template {
+			source   = "level"
+			template = "{{ if eq .raw_level \"error\" }}error{{ else if eq .raw_level \"warn\" }}warn{{ else if eq .raw_level \"debug\" }}debug{{ else if eq .raw_level \"info\" }}info{{ else }}info{{ end }}"
+		}
+
+		// Upgrade non-JSON error lines emitted by Next.js runtime
+		stage.regex {
+			expression = "(?i)(?P<fe_err>\\b(?:TypeError|ReferenceError|SyntaxError|Unhandled|ECONNREFUSED|ENOTFOUND|Error:)\\b)"
+		}
+
+		stage.template {
+			source   = "level"
+			template = "{{ if .fe_err }}error{{ else }}{{ .level }}{{ end }}"
+		}
+
+		stage.labels {
+			values = {
+				level = "",
+			}
+		}
+
+		stage.structured_metadata {
+			values = {
+				http_method = "",
+				http_route  = "",
+				status_code = "",
+			}
+		}
+	}
+
+	// ---------------------------------------------------------------------------
+	// 3. PostgreSQL 17 container logs
+	// ---------------------------------------------------------------------------
+	stage.match {
+		selector = "{service=\"postgres\"}"
+
+		stage.regex {
+			expression = "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d+ \\S+ \\[\\d+\\] (?P<pg_sev>LOG|WARNING|ERROR|FATAL|PANIC|NOTICE|INFO|DEBUG\\d*|DETAIL|HINT|STATEMENT):"
+		}
+
+		stage.template {
+			source   = "level"
+			template = "{{ if or (eq .pg_sev \"ERROR\") (eq .pg_sev \"FATAL\") (eq .pg_sev \"PANIC\") }}error{{ else if or (eq .pg_sev \"WARNING\") (eq .pg_sev \"NOTICE\") }}warn{{ else if hasPrefix \"DEBUG\" .pg_sev }}debug{{ else }}info{{ end }}"
+		}
+
+		stage.labels {
+			values = {
+				level = "",
+			}
+		}
+	}
+
+	// Redact accidental sensitive patterns as a defense-in-depth safety net
+	stage.replace {
+		expression = "(?i)(authorization[\"']?\\s*[:=]\\s*[\"']?bearer\\s+)[^\\s\"',}]+"
+		replace    = "${1}[REDACTED]"
+	}
+
+	stage.replace {
+		expression = "(?i)(lastcall_token=)[^;\\s\"',}]+"
+		replace    = "${1}[REDACTED]"
+	}
+
+	stage.replace {
+		expression = "(?i)(LC-[A-Z0-9]{6})"
+		replace    = "LC-[REDACTED]"
+	}
+
+	forward_to = [loki.write.local_loki.receiver]
+}
+
+loki.write "local_loki" {
+	endpoint {
+		url = "http://loki:3100/loki/api/v1/push"
+	}
+}

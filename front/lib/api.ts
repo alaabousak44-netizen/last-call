@@ -62,22 +62,54 @@ async function parseResponse<T>(response: Response): Promise<T> {
   return payload as T;
 }
 
+function logServerApiError(method: string, path: string, statusCode: number, errorName: string): void {
+  if (typeof window !== "undefined") {
+    return;
+  }
+  const safePath = path.split("?")[0] ?? "/";
+  console.error(
+    JSON.stringify({
+      timestamp: new Date().toISOString(),
+      level: "error",
+      service: "lastcall-frontend",
+      environment: process.env.NODE_ENV ?? "production",
+      message: "SSR backend API request failed",
+      method: method.toUpperCase(),
+      route: safePath,
+      statusCode,
+      error: errorName,
+    }),
+  );
+}
+
 export async function apiRequest<T>(
   path: string,
   options: RequestInit = {},
 ): Promise<T> {
+  const method = (options.method ?? "GET").toUpperCase();
   const url = `${getBaseUrl()}${path.startsWith("/") ? path : `/${path}`}`;
   const headers = new Headers(options.headers);
   if (options.body && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
 
-  const response = await fetch(url, {
-    ...options,
-    headers,
-    credentials: "include",
-    cache: options.cache ?? "no-store",
-  });
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      ...options,
+      headers,
+      credentials: "include",
+      cache: options.cache ?? "no-store",
+    });
+  } catch (err) {
+    const errorName = err instanceof Error ? err.name : "FetchError";
+    logServerApiError(method, path, 0, errorName);
+    throw err;
+  }
+
+  if (!response.ok && response.status >= 500) {
+    logServerApiError(method, path, response.status, "HttpServerError");
+  }
 
   return parseResponse<T>(response);
 }
