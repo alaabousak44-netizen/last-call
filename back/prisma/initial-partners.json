@@ -1,0 +1,176 @@
+[
+  {
+    "firstName": "Mehmet",
+    "lastName": "Yılmaz",
+    "email": "bakery@demo.lastcall.com.tr",
+    "phone": "+90 216 345 11 20",
+    "business": {
+      "name": "Altın Fırın",
+      "description": "Neighbourhood bakery in Kadıköy selling fresh simit, poğaça, village bread and pastries at discounted prices before closing.",
+      "phone": "+90 216 345 11 20",
+      "address": "Moda Caddesi No:42, Kadıköy",
+      "city": "Istanbul",
+      "imageUrl": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80"
+    },
+    "offers": [
+      {
+        "title": "Simit & Poğaça Morning Box",
+        "description": "Four sesame simits, cheese and olive poğaça, and two soft açma baked this morning in our stone oven.",
+        "category": "BAKERY",
+        "imageUrl": "https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=1200&q=80",
+        "originalPriceKurus": 32000,
+        "discountedPriceKurus": 13000,
+        "totalQuantity": 10,
+        "pickupStartOffsetHours": 1,
+        "pickupEndOffsetHours": 14
+      },
+      {
+        "title": "Village Bread & Pide Bundle",
+        "description": "A large sourdough köy ekmeği, two crusty somun loaves and a fresh Ramazan-style pide, ready for evening pickup.",
+        "category": "BAKERY",
+        "imageUrl": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80",
+        "originalPriceKurus": 22000,
+        "discountedPriceKurus": 9000,
+        "totalQuantity": 8,
+        "pickupStartOffsetHours": 1,
+        "pickupEndOffsetHours": 16
+      },
+      {
+        "title": "Mixed Bakery Surprise Box",
+        "description": "The baker's daily rescue mix: loaves, savoury börek slices, cheese pastries and sweet brioche at more than 55% off.",
+        "category": "BAKERY",
+        "imageUrl": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1200&q=80",
+        "originalPriceKurus": 40000,
+        "discountedPriceKurus": 16500,
+        "totalQuantity": 6,
+        "pickupStartOffsetHours": 2,
+        "pickupEndOffsetHours": 18
+      },
+      {
+        "title": "Evening Pastry Selection",
+        "description": "A box of four showcase pastries: profiterole, fruit tartlet, chocolate éclair and a slice of pistachio roll cake.",
+        "category": "PASTRIES",
+        "imageUrl": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1200&q=80",
+        "originalPriceKurus": 36000,
+        "discountedPriceKurus": 14500,
+        "totalQuantity": 7,
+        "pickupStartOffsetHours": 2,
+        "pickupEndOffsetHours": 20
+      }
+    ]
+  },
+  {
+    "firstName": "Ayşe",
+    "lastName": "Demir",
+    "email": "kitchen@demo.lastcall.com.tr",
+    "phone": "+90 212 245 11 20",
+    "business": {
+      "name": "Karaköy Ev Yemekleri",
+      "description": "Traditional Turkish home-cooking restaurant serving daily stews, pilaf, mantı and fresh meze in Karaköy.",
+      "phone": "+90 212 245 11 20",
+      "address": "Kemankeş Caddesi No:18, Karaköy, Beyoğlu",
+      "city": "Istanbul",
+      "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=80"
+    },
+    "offers": [
+      {
+        "title": "Home-Style Dinner Box",
+        "description": "Two portions from today's lunch service: etli kuru fasulye, buttery rice pilaf, cacık and a seasonal salad.",
+        "category": "MEALS",
+        "imageUrl": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=80",
+        "originalPriceKurus": 52000,
+        "discountedPriceKurus": 21000,
+        "totalQuantity": 8,
+        "pickupStartOffsetHours": 1,
+        "pickupEndOffsetHours": 14
+      },
+      {
+        "title": "Mantı & Meze Evening Pack",
+        "description": "Hand-folded Kayseri mantı with garlic yoghurt and chilli butter, plus ezme, haydari and stuffed vine leaves.",
+        "category": "MEALS",
+        "imageUrl": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1200&q=80",
+        "originalPriceKurus": 46000,
+        "discountedPriceKurus": 19000,
+        "totalQuantity": 6,
+        "pickupStartOffsetHours": 2,
+        "pickupEndOffsetHours": 16
+      }
+    ]
+  },
+  {
+    "firstName": "Zeynep",
+    "lastName": "Kaya",
+    "email": "patisserie@demo.lastcall.com.tr",
+    "phone": "+90 232 241 88 90",
+    "business": {
+      "name": "Alsancak Baklava & Tatlı Evi",
+      "description": "Family dessert house in Izmir making pistachio baklava, künefe, sütlaç and other Turkish sweets in small daily batches.",
+      "phone": "+90 232 241 88 90",
+      "address": "Kıbrıs Şehitleri Caddesi No:82, Alsancak, Konak",
+      "city": "Izmir",
+      "imageUrl": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80"
+    },
+    "offers": [
+      {
+        "title": "Pistachio Baklava Tasting Box (500 g)",
+        "description": "An assortment of today's baklava selected at closing time: classic pistachio, şöbiyet, burma and walnut dolama.",
+        "category": "PASTRIES",
+        "imageUrl": "https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=1200&q=80",
+        "originalPriceKurus": 60000,
+        "discountedPriceKurus": 25000,
+        "totalQuantity": 9,
+        "pickupStartOffsetHours": 1,
+        "pickupEndOffsetHours": 18
+      },
+      {
+        "title": "Künefe & Sütlaç Dessert Duo",
+        "description": "Two ready-to-warm künefe portions with Hatay cheese and two oven-baked sütlaç rice puddings.",
+        "category": "PASTRIES",
+        "imageUrl": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+        "originalPriceKurus": 38000,
+        "discountedPriceKurus": 15500,
+        "totalQuantity": 5,
+        "pickupStartOffsetHours": 2,
+        "pickupEndOffsetHours": 20
+      }
+    ]
+  },
+  {
+    "firstName": "Emre",
+    "lastName": "Aydın",
+    "email": "market@demo.lastcall.com.tr",
+    "phone": "+90 312 961 30 40",
+    "business": {
+      "name": "Anadolu Organik Pazar",
+      "description": "Independent organic grocer in Ankara with seasonal Anatolian fruit and vegetables, village cheeses and short-dated pantry goods.",
+      "phone": "+90 312 961 30 40",
+      "address": "Tunalı Hilmi Caddesi No:64, Kavaklıdere, Çankaya",
+      "city": "Ankara",
+      "imageUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80"
+    },
+    "offers": [
+      {
+        "title": "Seasonal Produce Rescue Crate (4 kg)",
+        "description": "Ripe tomatoes, peppers, cucumbers, citrus, leafy greens and fresh herbs from local farms that need a kitchen tonight.",
+        "category": "GROCERIES",
+        "imageUrl": "https://images.unsplash.com/photo-1610348725531-843dff563e2c?auto=format&fit=crop&w=1200&q=80",
+        "originalPriceKurus": 34000,
+        "discountedPriceKurus": 13000,
+        "totalQuantity": 12,
+        "pickupStartOffsetHours": 1,
+        "pickupEndOffsetHours": 22
+      },
+      {
+        "title": "Ezine Cheese, Olives & Deli Surprise Bag",
+        "description": "A chilled selection of short-dated Ezine white cheese, Gemlik olives, fresh ayran and artisan crackers.",
+        "category": "OTHER",
+        "imageUrl": "https://images.unsplash.com/photo-1506617420156-8e4536971650?auto=format&fit=crop&w=1200&q=80",
+        "originalPriceKurus": 48000,
+        "discountedPriceKurus": 19500,
+        "totalQuantity": 7,
+        "pickupStartOffsetHours": 2,
+        "pickupEndOffsetHours": 24
+      }
+    ]
+  }
+]

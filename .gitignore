@@ -1,0 +1,25 @@
+# Environment secrets
+.env
+.env.local
+.env.*.local
+front/.env*
+back/.env*
+!.env.example
+
+# Local development PostgreSQL data
+back/.local-pgdata
+**/.local-pgdata
+
+# Dependencies & build outputs
+node_modules/
+front/node_modules/
+back/node_modules/
+front/.next/
+back/dist/
+coverage/
+
+# Logs & OS artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

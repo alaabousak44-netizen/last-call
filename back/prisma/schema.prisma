@@ -1,0 +1,115 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  PARTNER
+}
+
+enum OfferCategory {
+  BAKERY
+  MEALS
+  PASTRIES
+  GROCERIES
+  OTHER
+}
+
+enum OfferStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+  ARCHIVED
+}
+
+enum ReservationStatus {
+  RESERVED
+  PICKED_UP
+  CANCELLED
+  EXPIRED
+}
+
+model User {
+  id           String        @id @default(uuid())
+  firstName    String
+  lastName     String
+  email        String        @unique
+  passwordHash String
+  phone        String?
+  role         Role          @default(CUSTOMER)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  business     Business?
+  reservations Reservation[]
+}
+
+model Business {
+  id          String   @id @default(uuid())
+  ownerId     String   @unique
+  owner       User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name        String
+  description String
+  phone       String
+  address     String
+  city        String
+  imageUrl    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  offers      Offer[]
+
+  @@index([city])
+  @@index([name])
+}
+
+model Offer {
+  id                   String        @id @default(uuid())
+  businessId           String
+  business             Business      @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  title                String
+  description          String
+  category             OfferCategory
+  imageUrl             String?
+  originalPriceKurus   Int
+  discountedPriceKurus Int
+  discountBasisPoints  Int           @default(5000)
+  totalQuantity        Int
+  availableQuantity    Int
+  pickupStartAt        DateTime
+  pickupEndAt          DateTime
+  status               OfferStatus   @default(ACTIVE)
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
+  reservations         Reservation[]
+
+  @@index([status, category, pickupEndAt])
+  @@index([status, discountBasisPoints(sort: Desc)])
+  @@index([businessId, status])
+}
+
+model Reservation {
+  id                       String            @id @default(uuid())
+  customerId               String
+  customer                 User              @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  offerId                  String
+  offer                    Offer             @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  quantity                 Int
+  originalUnitPriceKurus   Int
+  discountedUnitPriceKurus Int
+  totalPriceKurus          Int
+  pickupCode               String            @unique
+  status                   ReservationStatus @default(RESERVED)
+  pickedUpAt               DateTime?
+  cancelledAt              DateTime?
+  expiredAt                DateTime?
+  createdAt                DateTime          @default(now())
+  updatedAt                DateTime          @updatedAt
+
+  @@index([customerId, status, createdAt])
+  @@index([offerId, status])
+}

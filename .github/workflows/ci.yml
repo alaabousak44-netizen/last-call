@@ -1,0 +1,148 @@
+name: LastCall CI
+
+on:
+  push:
+    branches:
+      - devops
+      - main
+  pull_request:
+    branches:
+      - main
+      - devops
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (NestJS + Prisma + PostgreSQL 17 E2E)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: back
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: 'back/package-lock.json'
+
+      - name: Install backend dependencies
+        run: npm ci
+
+      - name: Generate Prisma Client
+        run: npm run prisma:generate
+
+      - name: TypeScript type check
+        run: npx tsc --noEmit
+
+      - name: Lint backend
+        run: npm run lint
+
+      - name: Run backend unit tests
+        run: npm test
+
+      - name: Run PostgreSQL 17 E2E tests
+        run: npm run test:e2e
+
+      - name: Build backend production bundle
+        run: npm run build
+
+  frontend:
+    name: Frontend (Next.js 16 + TypeScript)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: front
+    env:
+      NEXT_PUBLIC_API_URL: http://localhost:3001
+      INTERNAL_API_URL: http://localhost:3001
+      NEXT_TELEMETRY_DISABLED: '1'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: 'front/package-lock.json'
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Generate Next.js route types
+        run: npx next typegen
+
+      - name: TypeScript type check
+        run: npx tsc --noEmit
+
+      - name: Lint frontend
+        run: npm run lint
+
+      - name: Run frontend unit tests
+        run: npm test
+
+      - name: Build Next.js production bundle
+        run: npm run build
+
+  docker-build:
+    name: Docker Image Build (Backend & Frontend)
+    needs:
+      - backend
+      - frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Safe CI-only dummy values solely for Docker Compose interpolation & image builds
+      LASTCALL_CONTAINER_PREFIX: lastcall-ci
+      POSTGRES_USER: lastcall_ci
+      POSTGRES_PASSWORD: ci_only_dummy_db_password_not_for_runtime
+      POSTGRES_DB: lastcall_ci_db
+      POSTGRES_PORT: '5432'
+      BACKEND_PORT: '3001'
+      FRONTEND_PORT: '3000'
+      JWT_SECRET: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+      JWT_EXPIRES_IN: 24h
+      COOKIE_SECURE: 'false'
+      TRUST_PROXY: 'false'
+      FRONTEND_URL: http://localhost:3000
+      NEXT_PUBLIC_API_URL: http://localhost:3001
+      LOG_FORMAT: json
+      DB_BOOTSTRAP_PARTNERS: 'false'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Verify Docker version
+        run: docker --version
+
+      - name: Verify Docker Compose version
+        run: docker compose version
+
+      - name: Validate Docker Compose configuration
+        run: docker compose config --quiet
+
+      - name: Build backend and frontend Docker images
+        run: docker compose build --pull backend frontend

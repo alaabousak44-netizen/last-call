@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --color-forest: #173F35;
+  --color-forest-hover: #102D25;
+  --color-fresh: #8FBF70;
+  --color-fresh-soft: #E7F2DF;
+  --color-cream: #F8F6EF;
+  --color-cream-muted: #EFECE1;
+  --color-surface: #FFFFFF;
+  --color-coral: #F28B62;
+  --color-coral-deep: #C84B20;
+  --color-ink: #202923;
+  --color-ink-muted: #4E5C53;
+  --color-border: #DCD9CC;
+  --color-destructive: #B91C1C;
+}
+
+@theme inline {
+  --color-forest: var(--color-forest);
+  --color-forest-hover: var(--color-forest-hover);
+  --color-fresh: var(--color-fresh);
+  --color-fresh-soft: var(--color-fresh-soft);
+  --color-cream: var(--color-cream);
+  --color-cream-muted: var(--color-cream-muted);
+  --color-surface: var(--color-surface);
+  --color-coral: var(--color-coral);
+  --color-coral-deep: var(--color-coral-deep);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-border: var(--color-border);
+  --color-destructive: var(--color-destructive);
+
+  --font-display: var(--font-calistoga), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
