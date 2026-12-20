@@ -50,27 +50,35 @@ export class RequestLoggingInterceptor implements NestInterceptor {
       tap({
         next: () => {
           const durationMs = Date.now() - startedAt;
-          this.logger.log('Request completed', {
-            requestId,
-            method: req.method,
-            path: safePath,
-            statusCode: res.statusCode,
-            durationMs,
-            userId: req.user?.id ?? null,
-            role: req.user?.role ?? null,
-          });
+          this.logger.log(
+            JSON.stringify({
+              timestamp: new Date().toISOString(),
+              level: 'info',
+              message: 'Request completed',
+              requestId,
+              method: req.method,
+              path: safePath,
+              statusCode: res.statusCode,
+              durationMs,
+              userId: req.user?.id ?? null,
+              role: req.user?.role ?? null,
+            }),
+          );
         },
         error: (err: unknown) => {
           const durationMs = Date.now() - startedAt;
           const statusCode =
             typeof err === 'object' &&
-            err !== null &&
-            'getStatus' in err &&
-            typeof err.getStatus === 'function'
+              err !== null &&
+              'getStatus' in err &&
+              typeof err.getStatus === 'function'
               ? (err.getStatus() as number)
               : 500;
 
-          this.logger.warn('Request failed', {
+          const logPayload = JSON.stringify({
+            timestamp: new Date().toISOString(),
+            level: statusCode >= 500 ? 'error' : 'warn',
+            message: 'Request failed',
             requestId,
             method: req.method,
             path: safePath,
@@ -78,6 +86,12 @@ export class RequestLoggingInterceptor implements NestInterceptor {
             durationMs,
             userId: req.user?.id ?? null,
           });
+
+          if (statusCode >= 500) {
+            this.logger.error(logPayload);
+          } else {
+            this.logger.warn(logPayload);
+          }
         },
       }),
     );

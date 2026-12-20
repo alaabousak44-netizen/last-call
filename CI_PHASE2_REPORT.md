@@ -1,7 +1,7 @@
 # Phase 2 — GitHub Actions CI Pipeline Implementation Report (`ElaaProject / LastCall`)
 
 **Date:** 2026-12-20
-**Repository:** https://github.com/Farouk-MY/ElaaProject
+**Repository:** https://github.com/alaa-MY/ElaaProject
 **Branch:** `devops`
 **Base Commit:** `fab29e6` (`chore(docker): finalize and validate Docker setup`)
 **Current `HEAD` Commit:** `e4184a6` (`ci: add GitHub Actions pipeline for backend frontend and Docker`)

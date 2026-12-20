@@ -1,7 +1,7 @@
 # Phase 1 — Docker Finalization, Validation & Acceptance Report (`ElaaProject / LastCall`)
 
 **Date:** 2026-12-20
-**Repository:** https://github.com/Farouk-MY/ElaaProject
+**Repository:** https://github.com/alaa-MY/ElaaProject
 **Target Branch:** `devops`
 **Base Commit (`origin/main`):** `9158e35c763e160568b6ee5ef5dcf5642f2867b4`
 
@@ -20,7 +20,7 @@
 
 | Field | Verified Value |
 |---|---|
-| **Repository Name** | `Farouk-MY/ElaaProject` (`c:\Users\MSI\Desktop\DEV\project`) |
+| **Repository Name** | `alaa-MY/ElaaProject` (`c:\Users\MSI\Desktop\DEV\project`) |
 | **Current Branch** | `devops` (created locally from `main` / `origin/main` with user confirmation) |
 | **Base Commit (`origin/main`)** | `9158e35c763e160568b6ee5ef5dcf5642f2867b4` (`final dev phase`) |
 | **Final `HEAD` Commit** | `9158e35c763e160568b6ee5ef5dcf5642f2867b4` |
